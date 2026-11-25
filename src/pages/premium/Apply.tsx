@@ -9,9 +9,19 @@ const field =
   'w-full border-0 border-b border-line bg-transparent px-0 py-3 text-ink placeholder:text-muted/60 focus:border-gold focus:outline-none focus:ring-0'
 const label = 'block text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-muted'
 
+// Earliest bookable date: tomorrow, as YYYY-MM-DD in local time
+function tomorrow() {
+  const d = new Date()
+  d.setDate(d.getDate() + 1)
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+}
+
 export default function Apply() {
   const c = usePremiumContent()
   const f = c.apply.form
+  const sch = c.apply.schedule
+  const pay = c.apply.payment
+  const minDate = tomorrow()
   const [params] = useSearchParams()
   const initialProgramme = c.programmes.some(p => p.id === params.get('programme')) ? params.get('programme')! : ''
 
@@ -24,6 +34,10 @@ export default function Apply() {
     programme: initialProgramme,
     level: '1',
     goals: '',
+    date1: '',
+    time1: '',
+    date2: '',
+    time2: '',
   })
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
   const [error, setError] = useState('')
@@ -37,16 +51,24 @@ export default function Apply() {
       setError(f.required)
       return
     }
+    if (!form.date1 || !form.time1) {
+      setError(sch.required)
+      return
+    }
     setError('')
     setStatus('sending')
 
     const programme = c.programmes.find(p => p.id === form.programme)
+    const slot = (date: string, time: string) => (date ? `${date} ${time ? sch.timeOptions[+time] : ''}`.trim() : '-')
     const message = [
       `Phone: ${form.phone || '-'}`,
       `Title & organisation: ${form.role || '-'}`,
       `Profile: ${f.profileOptions[+form.profile]}`,
       `Programme of interest: ${programme ? programme.duration : f.undecided}`,
       `English level: ${f.levelOptions[+form.level]}`,
+      `Preferred date (1st): ${slot(form.date1, form.time1)}`,
+      `Preferred date (2nd): ${slot(form.date2, form.time2)}`,
+      'Consultation fee: unpaid (send payment link)',
       '',
       'Goals:',
       form.goals,
@@ -147,6 +169,67 @@ export default function Apply() {
               <div className="md:col-span-2">
                 <label className={label} htmlFor="goals">{f.goals} *</label>
                 <textarea id="goals" rows={4} className={`${field} resize-none`} value={form.goals} onChange={set('goals')} />
+              </div>
+
+              <fieldset className="md:col-span-2">
+                <legend className={label}>{sch.legend} *</legend>
+                <p className="mt-2 text-sm text-muted">{sch.hint}</p>
+                <div className="mt-6 grid gap-8 md:grid-cols-2">
+                  {([['date1', 'time1', sch.first], ['date2', 'time2', sch.second]] as const).map(([d, t, title]) => (
+                    <div key={d} className="border border-line p-5">
+                      <p className="text-sm font-medium text-ink">{title}</p>
+                      <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                        <div>
+                          <label className={label} htmlFor={d}>{sch.date}</label>
+                          <input id={d} type="date" min={minDate} className={field} value={form[d]} onChange={set(d)} />
+                        </div>
+                        <div>
+                          <label className={label} htmlFor={t}>{sch.time}</label>
+                          <select id={t} className={field} value={form[t]} onChange={set(t)}>
+                            <option value="">–</option>
+                            {sch.timeOptions.map((o, i) => <option key={o} value={i}>{o}</option>)}
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </fieldset>
+
+              <div className="md:col-span-2">
+                <p className={label}>{pay.legend}</p>
+                <div className="mt-4 border border-line bg-paper p-6 md:p-8">
+                  <div className="flex flex-col gap-3 border-b border-line pb-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                    <div>
+                      <p className="font-medium text-ink">{pay.item}</p>
+                      <p className="mt-1 text-sm text-muted">{pay.note}</p>
+                    </div>
+                    <p className="font-display text-3xl text-ink">{pay.amount}</p>
+                  </div>
+                  <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="flex flex-wrap items-center gap-3">
+                      <button
+                        type="button"
+                        disabled
+                        aria-describedby="pay-soon"
+                        className="cursor-not-allowed whitespace-nowrap border border-line bg-line/40 px-6 py-3 text-sm font-semibold tracking-wide text-muted"
+                      >
+                        {pay.button}
+                      </button>
+                      <span id="pay-soon" className="whitespace-nowrap border border-gold/50 px-2 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.15em] text-gold">
+                        {pay.soon}
+                      </span>
+                    </div>
+                    <p className="flex items-center gap-2 text-xs text-muted">
+                      <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5">
+                        <rect x="5" y="11" width="14" height="9" rx="1" />
+                        <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+                      </svg>
+                      {pay.secure}
+                    </p>
+                  </div>
+                  <p className="mt-4 text-sm text-muted">{pay.interim}</p>
+                </div>
               </div>
 
               <div className="md:col-span-2">
