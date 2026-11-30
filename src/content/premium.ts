@@ -26,6 +26,7 @@ const en = {
     services: 'Services',
     membership: 'Membership',
     coaches: 'Coaches',
+    testimonials: 'Testimonials',
     experiences: 'Experiences',
     apply: 'Apply',
     menu: 'Menu',
@@ -256,6 +257,15 @@ const en = {
     ],
   },
 
+  testimonials: {
+    title: 'Testimonials',
+    body: 'The experiences of those who chose to grow beyond borders.',
+    // Placeholder cards until real testimonials are provided
+    placeholder: 'Placeholder',
+    quote: 'A short quote from a client about their experience will appear here.',
+    comingSoon: 'Testimonials will be published here shortly.',
+  },
+
   coaches: {
     eyebrow: 'Our coaches',
     body:
@@ -375,6 +385,7 @@ const ja: PremiumContent = {
     services: 'サービス',
     membership: 'メンバーシップ',
     coaches: 'コーチ',
+    testimonials: 'お客様の声',
     experiences: '体験',
     apply: 'お申し込み',
     menu: 'メニュー',
@@ -593,6 +604,14 @@ const ja: PremiumContent = {
         body: '週に一度、集中した60分を、対面またはオンラインでどこからでも。プログラムはあなたの予定に合わせて組み立てます。',
       },
     ],
+  },
+
+  testimonials: {
+    title: 'お客様の声',
+    body: '国境を越えて成長する道を選ばれた方々の声。',
+    placeholder: '掲載準備中',
+    quote: 'お客様の体験談をこちらに掲載予定です。',
+    comingSoon: 'お客様の声は近日公開予定です。',
   },
 
   coaches: {

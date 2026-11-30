@@ -9,6 +9,7 @@ const PremiumHome  = lazy(() => import('./pages/premium/Home'))
 const Philosophy   = lazy(() => import('./pages/premium/Philosophy'))
 const Services     = lazy(() => import('./pages/premium/Services'))
 const Coaches      = lazy(() => import('./pages/premium/Coaches'))
+const Testimonials = lazy(() => import('./pages/premium/Testimonials'))
 const Apply        = lazy(() => import('./pages/premium/Apply'))
 
 // Legacy skills marketplace
@@ -66,6 +67,7 @@ function App() {
                 routes and nav links to bring them back */}
             <Route path="/membership" element={<Navigate to="/" replace />} />
             <Route path="/coaches" element={<Coaches />} />
+            <Route path="/testimonials" element={<Testimonials />} />
             <Route path="/experiences" element={<Navigate to="/" replace />} />
             <Route path="/apply" element={<Apply />} />
             <Route path="/consultation" element={<Navigate to="/apply" replace />} />

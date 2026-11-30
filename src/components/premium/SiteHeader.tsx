@@ -44,6 +44,7 @@ export default function SiteHeader() {
     { to: '/philosophy', label: c.nav.philosophy },
     { to: '/services', label: c.nav.services },
     { to: '/coaches', label: c.nav.coaches },
+    { to: '/testimonials', label: c.nav.testimonials },
   ]
 
   return (

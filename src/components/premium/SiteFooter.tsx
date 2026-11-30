@@ -7,6 +7,7 @@ export default function SiteFooter() {
     { to: '/philosophy', label: c.nav.philosophy },
     { to: '/services', label: c.nav.services },
     { to: '/coaches', label: c.nav.coaches },
+    { to: '/testimonials', label: c.nav.testimonials },
     { to: '/apply', label: c.nav.apply },
   ]
 
