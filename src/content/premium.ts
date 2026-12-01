@@ -128,7 +128,7 @@ const en = {
       step: '01',
       title: 'Private consultation',
       highlight: '¥10,000',
-      body: 'An initial assessment to understand your background, objectives and eligibility for membership. The fee is waived when you join.',
+      body: 'An initial assessment to understand your background, objectives and eligibility for membership.',
     },
     {
       step: '02',
@@ -219,7 +219,7 @@ const en = {
     note:
       'International trips, conferences, flights and accommodation are arranged separately and confirmed with you before enrolment.',
     rows: [
-      ['Initial consultation', '¥10,000 (waived when you join)'],
+      ['Initial consultation', '¥10,000'],
       ['Additional coaching', '¥30,000 / hour'],
       ['Private intensive coaching', 'Custom quotation'],
       ['International trips', 'Separate packages'],
@@ -356,7 +356,7 @@ const en = {
       legend: 'Consultation fee',
       item: 'Initial consultation',
       amount: '¥10,000',
-      note: 'Paid in advance to confirm your booking. Waived when you join a membership.',
+      note: 'Paid in advance to confirm your booking.',
       button: 'Pay ¥10,000',
       soon: 'Online payment coming soon',
       secure: 'Secure payment by Stripe',
@@ -484,7 +484,7 @@ const ja: PremiumContent = {
       step: '01',
       title: '個別カウンセリング',
       highlight: '¥10,000',
-      body: 'ご経歴、目標、ご入会の適性を把握するための初回アセスメントです。ご入会の際、料金は免除となります。',
+      body: 'ご経歴、目標、ご入会の適性を把握するための初回アセスメントです。',
     },
     {
       step: '02',
@@ -570,7 +570,7 @@ const ja: PremiumContent = {
     title: 'あなたに合わせて',
     note: '海外トリップ、カンファレンス、航空券、宿泊は別途手配となり、ご入会前に内容を確認させていただきます。',
     rows: [
-      ['初回カウンセリング', '¥10,000（ご入会時は免除）'],
+      ['初回カウンセリング', '¥10,000'],
       ['追加コーチング', '¥30,000 / 時間'],
       ['プライベート集中コーチング', '個別お見積もり'],
       ['海外トリップ', '別途パッケージ'],
@@ -693,7 +693,7 @@ const ja: PremiumContent = {
       legend: 'カウンセリング料金',
       item: '初回カウンセリング',
       amount: '¥10,000',
-      note: 'ご予約確定のため、事前にお支払いいただきます。ご入会時は免除となります。',
+      note: 'ご予約確定のため、事前にお支払いいただきます。',
       button: '¥10,000を支払う',
       soon: 'オンライン決済は近日対応',
       secure: 'Stripeによる安全な決済',
