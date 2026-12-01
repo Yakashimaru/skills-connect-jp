@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { Helmet } from 'react-helmet-async'
 import { usePremiumContent } from '../../content/premium'
 import { Container } from '../../components/premium/Sections'
@@ -8,6 +9,10 @@ import { submitContact } from '../../lib/contact'
 const field =
   'w-full border-0 border-b border-line bg-transparent px-0 py-3 text-ink placeholder:text-muted/60 focus:border-gold focus:outline-none focus:ring-0'
 const label = 'block text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-muted'
+
+// Stripe Payment Link for the consultation fee. When unset, the pay
+// button is shown disabled as "coming soon".
+const paymentLink = import.meta.env.VITE_STRIPE_PAYMENT_LINK as string | undefined
 
 // Earliest bookable date: tomorrow, as YYYY-MM-DD in local time
 function tomorrow() {
@@ -18,11 +23,13 @@ function tomorrow() {
 
 export default function Apply() {
   const c = usePremiumContent()
+  const { i18n } = useTranslation()
   const f = c.apply.form
   const sch = c.apply.schedule
   const pay = c.apply.payment
   const minDate = tomorrow()
   const [params] = useSearchParams()
+  const paid = params.get('paid') === '1'
   const initialProgramme = c.programmes.some(p => p.id === params.get('programme')) ? params.get('programme')! : ''
 
   const [form, setForm] = useState({
@@ -39,7 +46,7 @@ export default function Apply() {
     date2: '',
     time2: '',
   })
-  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
+  const [status, setStatus] = useState<'idle' | 'sending' | 'redirecting' | 'sent' | 'error'>('idle')
   const [error, setError] = useState('')
 
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
@@ -68,7 +75,7 @@ export default function Apply() {
       `English level: ${f.levelOptions[+form.level]}`,
       `Preferred date (1st): ${slot(form.date1, form.time1)}`,
       `Preferred date (2nd): ${slot(form.date2, form.time2)}`,
-      'Consultation fee: unpaid (send payment link)',
+      `Consultation fee: ${paymentLink ? 'sent to Stripe checkout' : 'unpaid (send payment link)'}`,
       '',
       'Goals:',
       form.goals,
@@ -84,6 +91,12 @@ export default function Apply() {
     if (err) {
       setStatus('error')
       setError(f.error)
+    } else if (paymentLink) {
+      setStatus('redirecting')
+      const url = new URL(paymentLink)
+      url.searchParams.set('prefilled_email', form.email.trim())
+      url.searchParams.set('locale', (i18n.resolvedLanguage ?? 'en').startsWith('ja') ? 'ja' : 'en')
+      window.location.href = url.toString()
     } else {
       setStatus('sent')
     }
@@ -105,10 +118,10 @@ export default function Apply() {
       <section className="bg-paper py-24">
         <Container>
           <div className="mx-auto max-w-5xl">
-          {status === 'sent' ? (
+          {paid || status === 'sent' ? (
             <div className="flex flex-col justify-center border border-line bg-ivory p-12">
-              <h2 className="font-display text-5xl text-ink">{f.successTitle}</h2>
-              <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted">{f.successBody}</p>
+              <h2 className="font-display text-5xl text-ink">{paid ? pay.paidTitle : f.successTitle}</h2>
+              <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted">{paid ? pay.paidBody : f.successBody}</p>
             </div>
           ) : (
             <form onSubmit={onSubmit} className="grid gap-8 border border-line bg-ivory p-8 md:grid-cols-2 md:p-12">
@@ -207,19 +220,23 @@ export default function Apply() {
                     <p className="font-display text-3xl text-ink">{pay.amount}</p>
                   </div>
                   <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                    <div className="flex flex-wrap items-center gap-3">
-                      <button
-                        type="button"
-                        disabled
-                        aria-describedby="pay-soon"
-                        className="cursor-not-allowed whitespace-nowrap border border-line bg-line/40 px-6 py-3 text-sm font-semibold tracking-wide text-muted"
-                      >
-                        {pay.button}
-                      </button>
-                      <span id="pay-soon" className="whitespace-nowrap border border-gold/50 px-2 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.15em] text-gold">
-                        {pay.soon}
-                      </span>
-                    </div>
+                    {paymentLink ? (
+                      <p className="text-sm text-ink">{pay.redirect}</p>
+                    ) : (
+                      <div className="flex flex-wrap items-center gap-3">
+                        <button
+                          type="button"
+                          disabled
+                          aria-describedby="pay-soon"
+                          className="cursor-not-allowed whitespace-nowrap border border-line bg-line/40 px-6 py-3 text-sm font-semibold tracking-wide text-muted"
+                        >
+                          {pay.button}
+                        </button>
+                        <span id="pay-soon" className="whitespace-nowrap border border-gold/50 px-2 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.15em] text-gold">
+                          {pay.soon}
+                        </span>
+                      </div>
+                    )}
                     <p className="flex items-center gap-2 text-xs text-muted">
                       <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5">
                         <rect x="5" y="11" width="14" height="9" rx="1" />
@@ -228,14 +245,24 @@ export default function Apply() {
                       {pay.secure}
                     </p>
                   </div>
-                  <p className="mt-4 text-sm text-muted">{pay.interim}</p>
+                  {!paymentLink && <p className="mt-4 text-sm text-muted">{pay.interim}</p>}
                 </div>
               </div>
 
               <div className="md:col-span-2">
                 {error && <p className="mb-4 text-sm text-maroon">{error}</p>}
-                <button type="submit" className="btn-gold w-full disabled:opacity-60 sm:w-auto" disabled={status === 'sending'}>
-                  {status === 'sending' ? f.submitting : f.submit}
+                <button
+                  type="submit"
+                  className="btn-gold w-full disabled:opacity-60 sm:w-auto"
+                  disabled={status === 'sending' || status === 'redirecting'}
+                >
+                  {status === 'sending'
+                    ? f.submitting
+                    : status === 'redirecting'
+                      ? pay.redirecting
+                      : paymentLink
+                        ? `${pay.continue} · ${pay.amount}`
+                        : f.submit}
                 </button>
                 <p className="mt-4 text-xs text-muted">{f.privacy}</p>
               </div>

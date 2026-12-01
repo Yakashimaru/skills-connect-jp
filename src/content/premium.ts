@@ -361,6 +361,12 @@ const en = {
       soon: 'Online payment coming soon',
       secure: 'Secure payment by Stripe',
       interim: 'For now, submit your request and we will email you a secure payment link.',
+      redirect: 'After submitting, you will be taken to Stripe to pay securely.',
+      continue: 'Continue to payment',
+      redirecting: 'Redirecting to payment…',
+      paidTitle: 'Payment received.',
+      paidBody:
+        'Thank you. Your consultation fee has been paid and a receipt has been sent to your email. Within two business days we will email you to confirm your consultation time.',
     },
   },
 
@@ -698,6 +704,12 @@ const ja: PremiumContent = {
       soon: 'オンライン決済は近日対応',
       secure: 'Stripeによる安全な決済',
       interim: '現在は、お申し込み後に安全なお支払いリンクをメールでお送りします。',
+      redirect: '送信後、Stripeの安全な決済ページへ移動します。',
+      continue: 'お支払いへ進む',
+      redirecting: '決済ページへ移動中…',
+      paidTitle: 'お支払いが完了しました。',
+      paidBody:
+        'ありがとうございます。カウンセリング料金のお支払いを確認し、領収書をメールでお送りしました。2営業日以内に、カウンセリング日時の確定についてご連絡いたします。',
     },
   },
 
