@@ -74,7 +74,7 @@ const en = {
       number: '02',
       title: 'Personal Mentorship',
       summary:
-        'Trusted guidance to navigate life’s challenges, explore diverse perspectives and gain valuable insights that inspire growth, new possibilities and opportunities.',
+        'A trusted mentor to help you navigate life’s challenges, explore diverse perspectives and gain valuable insights that inspire growth, new possibilities and opportunities.',
       points: [
         'Personal guidance and development',
         'Leadership and mindset',
@@ -123,7 +123,7 @@ const en = {
       step: '01',
       title: 'Private consultation',
       highlight: '¥10,000',
-      body: 'An initial assessment to understand your background, objectives and eligibility for membership.',
+      body: 'An initial consultation to understand your background, objectives and eligibility for membership.',
     },
     {
       step: '02',
@@ -321,9 +321,11 @@ const en = {
         'Aspiring entrepreneur',
         'Public figure',
         'Professional / executive',
+        'Company employee',
         'Other',
       ],
       programme: 'Programme of interest',
+      programmeNote: 'This is a preference only. Your programme will be confirmed at your consultation.',
       undecided: 'Not sure yet',
       level: 'Current English level',
       levelOptions: ['Beginner', 'Intermediate', 'Advanced', 'Fluent'],
@@ -339,12 +341,12 @@ const en = {
     },
     schedule: {
       legend: 'Preferred consultation date',
-      hint: 'Choose up to two options. All times are Japan time (JST).',
+      hint: 'Consultations are held in person in Tokyo. Choose up to two one-hour slots; all times are Japan time (JST).',
       first: 'First choice',
       second: 'Second choice (optional)',
       date: 'Date',
       time: 'Time',
-      timeOptions: ['Morning (10:00–12:00)', 'Afternoon (13:00–17:00)', 'Evening (18:00–20:00)'],
+      timeOptions: ['10:00–11:00', '11:00–12:00', '13:00–14:00', '14:00–15:00', '15:00–16:00', '16:00–17:00', '18:00–19:00', '19:00–20:00'],
       required: 'Please choose a date and time for your first choice.',
     },
     payment: {
@@ -406,7 +408,7 @@ const ja: PremiumContent = {
   statement: {
     eyebrow: '私たちの目的',
     title: 'より大きな世界への扉。ただの英会話スクールではない。',
-    body: '志ある方が英語を通じて視野を広げ、世界と話し、国際的に考え、意味あるつながりを築けるよう支えます。',
+    body: '志ある方が英語を通じて視野を広げ、世界を舞台に語り、国際的な視点で考え、意味のあるつながりを築けるよう支えます。',
   },
 
   pillarsIntro: {
@@ -424,14 +426,14 @@ const ja: PremiumContent = {
         '毎週のプライベートコーチング',
         '日常英会話とビジネス英語',
         'プレゼンテーション・交渉スキル',
-        '国際的なコミュニケーションと環境で発揮できる自信',
+        '国際的な場で自信を持ってコミュニケーションできる力',
       ],
     },
     {
       number: '02',
       title: 'パーソナルメンターシップ',
       summary:
-        '信頼できるガイダンスのもと、人生の課題に向き合い、多様な視点に触れ、成長と新たな可能性・機会につながる気づきを得ていただけます。',
+        '信頼できるメンターとともに、人生の課題に向き合い、多様な視点に触れ、成長と新たな可能性・機会につながる気づきを得ていただけます。',
       points: [
         'パーソナルガイダンスと自己成長',
         'リーダーシップとマインドセット',
@@ -443,12 +445,12 @@ const ja: PremiumContent = {
       number: '03',
       title: '海外体験',
       summary:
-        '没入型の体験を通じて言葉に命を吹き込む、厳選された海外への旅。専属コンシェルジュによるプランニングと、丁寧に設計された旅程とともに。',
+        '現地での没入型の体験を通じて、英語を「生きた言葉」に。専属コンシェルジュが、お一人おひとりに合わせた旅程を丁寧にプランニングします。',
       points: [
         '個別プランニングによる厳選された海外トリップ',
         '国際的なライフスタイルに触れる機会',
         '実体験を通じた学び',
-        '新たな市場を探る機会',
+        '新たな市場を視察する機会',
       ],
     },
     {
@@ -468,7 +470,7 @@ const ja: PremiumContent = {
   audience: {
     title: '対象となる方',
     body:
-      '自己成長と世界への視野を大切にし、世界とつながりたいと願う、多忙で志の高い方のために。メンバーには、経営者、起業家、役員、著名人、そして次世代のリーダーが名を連ねます。',
+      '自己成長と国際的な視野を大切にし、世界とつながりたいと願う、多忙で志の高い方のためのメンバーシップです。メンバーには、経営者、起業家、役員、著名人、そして次世代のリーダーが名を連ねます。',
   },
 
   journeyIntro: {
@@ -480,7 +482,7 @@ const ja: PremiumContent = {
       step: '01',
       title: '個別カウンセリング',
       highlight: '¥10,000',
-      body: 'ご経歴、目標、ご入会の適性を把握するための初回アセスメントです。',
+      body: '初回カウンセリングにて、ご経歴や目標、ご入会の適性をお伺いします。',
     },
     {
       step: '02',
@@ -491,7 +493,7 @@ const ja: PremiumContent = {
     {
       step: '03',
       title: 'コーチのマッチング',
-      highlight: '最適なコーチをご紹介',
+      highlight: 'お一人おひとりに合わせて',
       body: '性格、目標、業界、学習スタイルに合ったコーチをご紹介します。',
     },
     {
@@ -528,7 +530,7 @@ const ja: PremiumContent = {
       duration: '3ヶ月メンバーシップ',
       sessions: 'プライベートセッション12回',
       features: [
-        '毎週のプライベート・エリート英語コーチング',
+        '毎週のエリート英語プライベートコーチング',
         'パーソナル学習プログラム',
         'パーソナルガイダンスと成長サポート',
       ],
@@ -581,23 +583,23 @@ const ja: PremiumContent = {
       '多忙なリーダーに必要なのは、もうひとつの英会話レッスンではありません。世界のどんな場にも臆せず臨める自信と、その旅を価値あるものにする人とのつながりです。',
     principles: [
       {
-        title: 'レッスンではなく、変化を',
+        title: 'レッスンの先にある、変化を',
         body:
-          '成果は、あなたの人生と事業に起きた変化で測ります。交渉できるようになった相手、立てるようになった舞台、踏み出せるようになった市場。',
+          '私たちが大切にするのは、レッスンの回数ではなく、あなたの人生とビジネスに生まれる変化です。対等に渡り合える交渉、自信を持って立てる舞台、新たに踏み出せる市場。その広がりこそが成果です。',
       },
       {
         title: '審査制のメンバーシップ',
         body:
-          'ご入会はお申し込みとカウンセリングを経て決定します。それがコーチングの質と、メンバーが属するコミュニティの品格を守ります。',
+          'ご入会は、お申し込みとカウンセリングを経て決定いたします。コーチングの質と、コミュニティの品格を守るためです。',
       },
       {
-        title: '経験こそが教師',
+        title: '経験に勝る学びはない',
         body:
           '教室の枠を越えて。実践的な会話と没入型の海外体験を通じて、生きたコミュニケーション力を磨きます。',
       },
       {
         title: 'いつでも、どこでも',
-        body: '週に一度、集中した60分を、対面またはオンラインでどこからでも。プログラムはあなたの予定に合わせて組み立てます。',
+        body: '週に一度、集中した60分を対面またはオンラインで。世界中どこからでも受講いただけます。プログラムはご予定に合わせて柔軟に調整いたします。',
       },
     ],
   },
@@ -626,7 +628,7 @@ const ja: PremiumContent = {
   experiences: {
     eyebrow: '体験',
     title: '世界を、あなたの教室に。',
-    body: 'メンバーは、英語とご自身の志を実践に移すために企画された、厳選のトリップ、カンファレンス、交流の場へご招待されます。',
+    body: '英語とご自身の志を実践に移す場として、厳選したトリップ、カンファレンス、交流の場へメンバーの皆様をご招待いたします。',
     note: '掲載内容はイメージです。旅程はシーズンごとに企画し、別途料金となります。',
     items: [
       {
@@ -661,8 +663,9 @@ const ja: PremiumContent = {
       phone: '電話番号（任意）',
       role: '役職・ご所属',
       profile: 'ご職業',
-      profileOptions: ['経営者', '起業家・創業者', '起業を目指している', '著名人・公人', 'プロフェッショナル・役員', 'その他'],
+      profileOptions: ['経営者', '起業家・創業者', '起業準備中', '著名人・公人', '専門職・役員', '会社員', 'その他'],
       programme: 'ご希望のプログラム',
+      programmeNote: 'ご希望として承ります。プログラムはカウンセリングにて決定いたします。',
       undecided: '未定',
       level: '現在の英語レベル',
       levelOptions: ['初級', '中級', '上級', 'ネイティブレベル'],
@@ -672,18 +675,18 @@ const ja: PremiumContent = {
       required: 'お名前、メールアドレス、達成したいことをご入力ください。',
       error: '送信に失敗しました。もう一度お試しいただくか、直接お問い合わせください。',
       successTitle: 'ありがとうございます。',
-      successBody: 'お申し込みを受け付けました。2営業日以内に、カウンセリング日時の確定と¥10,000のお支払いリンクをメールでお送りします。',
+      successBody: 'お申し込みを受け付けました。2営業日以内に、カウンセリング日時のご案内と¥10,000のお支払いリンクをメールでお送りします。',
       privacy: 'いただいた情報は厳重に管理いたします。',
     },
     schedule: {
       legend: 'カウンセリングのご希望日時',
-      hint: '第2希望までお選びいただけます。時間はすべて日本時間です。',
+      hint: 'カウンセリングは東京にて対面で実施いたします。1時間枠で第2希望までお選びください（時間はすべて日本時間）。',
       first: '第1希望',
       second: '第2希望（任意）',
       date: '日付',
-      time: '時間帯',
-      timeOptions: ['午前（10:00〜12:00）', '午後（13:00〜17:00）', '夕方（18:00〜20:00）'],
-      required: '第1希望の日付と時間帯をお選びください。',
+      time: '時間',
+      timeOptions: ['10:00〜11:00', '11:00〜12:00', '13:00〜14:00', '14:00〜15:00', '15:00〜16:00', '16:00〜17:00', '18:00〜19:00', '19:00〜20:00'],
+      required: '第1希望の日付と時間をお選びください。',
     },
     payment: {
       legend: 'カウンセリング料金',
@@ -691,7 +694,7 @@ const ja: PremiumContent = {
       amount: '¥10,000',
       note: 'ご予約確定のため、事前にお支払いいただきます。',
       button: '¥10,000を支払う',
-      soon: 'オンライン決済は近日対応',
+      soon: 'オンライン決済は近日対応予定',
       secure: 'Stripeによる安全な決済',
       interim: '現在は、お申し込み後に安全なお支払いリンクをメールでお送りします。',
       redirect: '送信後、Stripeの安全な決済ページへ移動します。',

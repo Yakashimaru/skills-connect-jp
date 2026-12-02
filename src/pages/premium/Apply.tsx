@@ -156,6 +156,7 @@ export default function Apply() {
 
               <fieldset className="md:col-span-2">
                 <legend className={label}>{f.programme}</legend>
+                <p className="mt-2 text-sm text-muted">{f.programmeNote}</p>
                 <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                   {[...c.programmes.map(p => ({ id: p.id, title: p.duration, sub: p.sessions })), { id: '', title: f.undecided, sub: '' }].map(opt => (
                     <label
