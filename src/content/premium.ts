@@ -62,13 +62,12 @@ const en = {
     {
       number: '01',
       title: 'Elite English Coaching',
-      summary: 'One-to-one coaching with carefully selected, high-calibre coaches and personalised programmes.',
+      summary: 'One-to-one coaching with carefully selected, high-calibre coaches, with personalised programmes for all levels.',
       points: [
-        'Private coaching with high-calibre coaches',
-        'Business English and executive communication',
+        'Weekly private coaching',
+        'Conversational and business English',
         'Presentation and negotiation skills',
-        'Cross-cultural communication',
-        'Confidence in international environments',
+        'Confidence in international communication and environments',
       ],
     },
     {
@@ -77,10 +76,9 @@ const en = {
       summary:
         'Trusted guidance to navigate life’s challenges, explore diverse perspectives and gain valuable insights that inspire growth, new possibilities and opportunities.',
       points: [
-        'Personal development',
+        'Personal guidance and development',
         'Leadership and mindset',
-        'Goal setting and accountability',
-        'Career and business direction',
+        'Professional and personal life direction',
         'Broader perspectives through international exposure',
       ],
     },
@@ -90,9 +88,7 @@ const en = {
       summary:
         'Curated journeys abroad that bring language to life through immersive experiences, with personalised concierge planning and thoughtfully designed itineraries.',
       points: [
-        'Curated overseas trips',
-        'Personalised concierge planning',
-        'Cultural immersion',
+        'Curated overseas trips with personalised planning',
         'International lifestyle exposure',
         'Learning through real-world experiences',
         'Opportunities to explore new markets',
@@ -104,11 +100,10 @@ const en = {
       summary:
         'Invitations to leading global investment conferences and international networking events, connecting you with industry professionals across borders to broaden your perspectives and expand your business network.',
       points: [
-        'International business conferences',
-        'Curated networking opportunities',
-        'Introductions to entrepreneurs and professionals',
-        'Business exchange and collaboration',
-        'Access to selected international communities',
+        'Leading global investment conferences and major industry events',
+        'International networking opportunities',
+        'Connections with international professionals across family offices, private banking, tax advisory and more',
+        'Exclusive access to the members’ community',
       ],
     },
   ] as Pillar[],
@@ -139,7 +134,7 @@ const en = {
     {
       step: '03',
       title: 'Coach matching',
-      highlight: 'Hand-picked for you',
+      highlight: 'Personally matched',
       body: 'We match you with a coach suited to your personality, goals, industry and learning style.',
     },
     {
@@ -240,14 +235,14 @@ const en = {
           'We measure success by what changes in your life and business: the partner you can now negotiate with, the stage you can now stand on, the market you can now enter.',
       },
       {
-        title: 'Selective by design',
+        title: 'Membership by application',
         body:
           'Membership is by application and consultation. This protects the quality of coaching and the calibre of the community every member is part of.',
       },
       {
         title: 'Experience is the teacher',
         body:
-          'English becomes real when it is used. Curated travel, conferences and introductions turn weekly coaching into lived international experience.',
+          'Go beyond the classroom. Develop practical communication skills through real-life conversations and immersive international experiences.',
       },
       {
         title: 'Anytime, anywhere',
@@ -424,13 +419,12 @@ const ja: PremiumContent = {
     {
       number: '01',
       title: 'エリート英語コーチング',
-      summary: '厳選された一流のコーチによるマンツーマンコーチングと、一人ひとりに合わせたプログラム。',
+      summary: '厳選された一流のコーチによるマンツーマンコーチング。あらゆるレベルに対応したパーソナルプログラムをご用意しています。',
       points: [
-        '一流のコーチによるプライベートコーチング',
-        'ビジネス英語とエグゼクティブコミュニケーション',
+        '毎週のプライベートコーチング',
+        '日常英会話とビジネス英語',
         'プレゼンテーション・交渉スキル',
-        '異文化コミュニケーション',
-        '国際的な場で発揮できる自信',
+        '国際的なコミュニケーションと環境で発揮できる自信',
       ],
     },
     {
@@ -439,10 +433,9 @@ const ja: PremiumContent = {
       summary:
         '信頼できるガイダンスのもと、人生の課題に向き合い、多様な視点に触れ、成長と新たな可能性・機会につながる気づきを得ていただけます。',
       points: [
-        '自己成長',
+        'パーソナルガイダンスと自己成長',
         'リーダーシップとマインドセット',
-        '目標設定と継続のサポート',
-        'キャリア・事業の方向性',
+        '仕事と人生の方向性',
         '国際経験を通じた視野の拡大',
       ],
     },
@@ -452,9 +445,7 @@ const ja: PremiumContent = {
       summary:
         '没入型の体験を通じて言葉に命を吹き込む、厳選された海外への旅。専属コンシェルジュによるプランニングと、丁寧に設計された旅程とともに。',
       points: [
-        '厳選された海外トリップ',
-        '専属コンシェルジュによるプランニング',
-        '文化体験・イマージョン',
+        '個別プランニングによる厳選された海外トリップ',
         '国際的なライフスタイルに触れる機会',
         '実体験を通じた学び',
         '新たな市場を探る機会',
@@ -466,11 +457,10 @@ const ja: PremiumContent = {
       summary:
         '世界有数の投資カンファレンスや国際的なネットワーキングイベントへご招待。国境を越えて業界のプロフェッショナルとつながり、視野を広げ、ビジネスネットワークを拡大できます。',
       points: [
-        '国際ビジネスカンファレンス',
-        '厳選されたネットワーキングの機会',
-        '起業家・プロフェッショナルとのご紹介',
-        'ビジネス交流とコラボレーション',
-        '厳選された国際コミュニティへのアクセス',
+        '世界有数の投資カンファレンス・主要業界イベント',
+        '国際的なネットワーキングの機会',
+        'ファミリーオフィス、プライベートバンキング、税務アドバイザリーなど、海外のプロフェッショナルとのつながり',
+        'メンバー限定コミュニティへのアクセス',
       ],
     },
   ],
@@ -501,7 +491,7 @@ const ja: PremiumContent = {
     {
       step: '03',
       title: 'コーチのマッチング',
-      highlight: '厳選してご紹介',
+      highlight: '最適なコーチをご紹介',
       body: '性格、目標、業界、学習スタイルに合ったコーチをご紹介します。',
     },
     {
@@ -596,14 +586,14 @@ const ja: PremiumContent = {
           '成果は、あなたの人生と事業に起きた変化で測ります。交渉できるようになった相手、立てるようになった舞台、踏み出せるようになった市場。',
       },
       {
-        title: '厳選された、審査制',
+        title: '審査制のメンバーシップ',
         body:
           'ご入会はお申し込みとカウンセリングを経て決定します。それがコーチングの質と、メンバーが属するコミュニティの品格を守ります。',
       },
       {
         title: '経験こそが教師',
         body:
-          '英語は使ってこそ本物になります。厳選された旅、カンファレンス、ご紹介が、毎週のコーチングを生きた国際経験へと変えます。',
+          '教室の枠を越えて。実践的な会話と没入型の海外体験を通じて、生きたコミュニケーション力を磨きます。',
       },
       {
         title: 'いつでも、どこでも',
