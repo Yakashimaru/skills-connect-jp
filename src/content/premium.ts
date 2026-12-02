@@ -230,22 +230,22 @@ const en = {
       'Busy leaders don’t need another English class. They need the confidence to walk into any room in the world, and the relationships that make the journey worthwhile.',
     principles: [
       {
-        title: 'Transformation, not lessons',
+        title: 'Transformation',
         body:
-          'We measure success by what changes in your life and business: the partner you can now negotiate with, the stage you can now stand on, the market you can now enter.',
+          'We measure success by your progress in life and business. The confidence to communicate, building meaningful connections, stepping into new opportunities and achieving more than you thought possible.',
       },
       {
-        title: 'Membership by application',
+        title: 'Exclusivity',
         body:
           'Membership is by application and consultation. This protects the quality of coaching and the calibre of the community every member is part of.',
       },
       {
-        title: 'Experience is the teacher',
+        title: 'Experience',
         body:
           'Go beyond the classroom. Develop practical communication skills through real-life conversations and immersive international experiences.',
       },
       {
-        title: 'Anytime, anywhere',
+        title: 'Flexibility',
         body:
           'One focused hour a week, in person or online, wherever you are. The programme is built around your schedule, not the other way round.',
       },
@@ -583,22 +583,22 @@ const ja: PremiumContent = {
       '多忙なリーダーに必要なのは、もうひとつの英会話レッスンではありません。世界のどんな場にも臆せず臨める自信と、その旅を価値あるものにする人とのつながりです。',
     principles: [
       {
-        title: 'レッスンの先にある、変化を',
+        title: '変革',
         body:
-          '私たちが大切にするのは、レッスンの回数ではなく、あなたの人生とビジネスに生まれる変化です。対等に渡り合える交渉、自信を持って立てる舞台、新たに踏み出せる市場。その広がりこそが成果です。',
+          '人生とビジネスにおける前進こそが、私たちの考える成果です。自信を持って伝える力、意味のあるつながりを築くこと、新たな機会へ踏み出すこと、そして想像以上の成果を手にすること。',
       },
       {
-        title: '審査制のメンバーシップ',
+        title: '厳選',
         body:
           'ご入会は、お申し込みとカウンセリングを経て決定いたします。コーチングの質と、コミュニティの品格を守るためです。',
       },
       {
-        title: '経験に勝る学びはない',
+        title: '体験',
         body:
           '教室の枠を越えて。実践的な会話と没入型の海外体験を通じて、生きたコミュニケーション力を磨きます。',
       },
       {
-        title: 'いつでも、どこでも',
+        title: '柔軟性',
         body: '週に一度、集中した60分を対面またはオンラインで。世界中どこからでも受講いただけます。プログラムはご予定に合わせて柔軟に調整いたします。',
       },
     ],
