@@ -104,6 +104,7 @@ const en = {
         'International networking opportunities',
         'Connections with international professionals across family offices, private banking, tax advisory and more',
         'Exclusive access to the members’ community',
+        'Private introductions to potential overseas buyers and strategic partners for business succession',
       ],
     },
   ] as Pillar[],
@@ -266,7 +267,6 @@ const en = {
     heroTitle: 'About Kaiyui',
     body:
       'Kaiyui was founded to give ambitious individuals a gateway to a bigger world, through English, mentorship and international connections.',
-    founderEyebrow: 'Founder',
     defaultTitle: 'Founder & Representative · Consultant',
     placeholderName: 'Profile coming soon',
     comingSoon: 'Our founder’s full profile will be introduced shortly.',
@@ -324,7 +324,7 @@ const en = {
     form: {
       name: 'Full name',
       email: 'Email',
-      phone: 'Phone (optional)',
+      phone: 'Phone',
       role: 'Title & organisation',
       profile: 'I am a…',
       profileOptions: [
@@ -344,7 +344,8 @@ const en = {
       goals: 'What would you like to achieve?',
       submit: 'Submit application',
       submitting: 'Submitting…',
-      required: 'Please fill in your name, email and goals.',
+      required: 'Field required',
+      invalidEmail: 'Please enter a valid email address',
       error: 'Something went wrong. Please try again or contact us directly.',
       successTitle: 'Thank you.',
       successBody:
@@ -359,7 +360,6 @@ const en = {
       date: 'Date',
       time: 'Time',
       timeOptions: ['10:00–11:00', '11:00–12:00', '13:00–14:00', '14:00–15:00', '15:00–16:00', '16:00–17:00', '18:00–19:00', '19:00–20:00'],
-      required: 'Please choose a date and time for your first choice.',
     },
     payment: {
       legend: 'Consultation fee',
@@ -475,6 +475,7 @@ const ja: PremiumContent = {
         '国際的なネットワーキングの機会',
         'ファミリーオフィス、プライベートバンキング、税務アドバイザリーなど、海外のプロフェッショナルとのつながり',
         'メンバー限定コミュニティへのアクセス',
+        '事業承継に向けた、海外の買い手候補・戦略的パートナーとの個別のご紹介',
       ],
     },
   ],
@@ -629,7 +630,6 @@ const ja: PremiumContent = {
     heroTitle: 'Kaiyuiについて',
     body:
       'Kaiyuiは、英語、メンターシップ、そして国際的なつながりを通じて、志ある方に、より大きな世界への扉を開くために生まれました。',
-    founderEyebrow: '創業者',
     defaultTitle: '創業者・代表／コンサルタント',
     placeholderName: 'プロフィール準備中',
     comingSoon: '代表の詳しいプロフィールは近日公開予定です。',
@@ -684,7 +684,7 @@ const ja: PremiumContent = {
     form: {
       name: 'お名前',
       email: 'メールアドレス',
-      phone: '電話番号（任意）',
+      phone: '電話番号',
       role: '役職・ご所属',
       profile: 'ご職業',
       profileOptions: ['経営者', '起業家・創業者', '起業準備中', '著名人・公人', '専門職・役員', '会社員', 'その他'],
@@ -696,7 +696,8 @@ const ja: PremiumContent = {
       goals: '達成したいこと',
       submit: '申し込む',
       submitting: '送信中…',
-      required: 'お名前、メールアドレス、達成したいことをご入力ください。',
+      required: '必須項目です',
+      invalidEmail: '正しいメールアドレスをご入力ください',
       error: '送信に失敗しました。もう一度お試しいただくか、直接お問い合わせください。',
       successTitle: 'ありがとうございます。',
       successBody: 'お申し込みを受け付けました。2営業日以内に、カウンセリング日時のご案内と¥10,000のお支払いリンクをメールでお送りします。',
@@ -710,7 +711,6 @@ const ja: PremiumContent = {
       date: '日付',
       time: '時間',
       timeOptions: ['10:00〜11:00', '11:00〜12:00', '13:00〜14:00', '14:00〜15:00', '15:00〜16:00', '16:00〜17:00', '18:00〜19:00', '19:00〜20:00'],
-      required: '第1希望の日付と時間をお選びください。',
     },
     payment: {
       legend: 'カウンセリング料金',

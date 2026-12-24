@@ -51,10 +51,10 @@ export default function Home() {
             <div className="absolute inset-0 translate-x-4 translate-y-4 rounded-t-full border border-gold/50" />
             <div className="relative aspect-[3/4] overflow-hidden rounded-t-full">
               <img
-                src="/the-reading-room.jpg"
+                src="/hero-tokyo-lounge.jpg"
                 alt=""
                 className="h-full w-full object-cover"
-                style={{ objectPosition: '48% center' }}
+                style={{ objectPosition: 'center 40%' }}
               />
             </div>
           </figure>

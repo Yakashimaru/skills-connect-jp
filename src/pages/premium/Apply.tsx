@@ -48,18 +48,32 @@ export default function Apply() {
   })
   const [status, setStatus] = useState<'idle' | 'sending' | 'redirecting' | 'sent' | 'error'>('idle')
   const [error, setError] = useState('')
+  // Per-field messages for the required fields (name, email, 1st choice)
+  const [fieldErrors, setFieldErrors] = useState<Partial<Record<keyof typeof form, string>>>({})
 
-  const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
+  const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     setForm(prev => ({ ...prev, [k]: e.target.value }))
+    setFieldErrors(prev => (prev[k] ? { ...prev, [k]: undefined } : prev))
+  }
+
+  const fieldError = (k: keyof typeof form) =>
+    fieldErrors[k] ? <p className="mt-2 text-sm text-maroon" role="alert">{fieldErrors[k]}</p> : null
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault()
-    if (!form.name.trim() || !form.email.trim() || !form.goals.trim()) {
-      setError(f.required)
-      return
-    }
-    if (!form.date1 || !form.time1) {
-      setError(sch.required)
+    // Checked in page order so the first problem is the one we scroll to
+    const errs: Partial<Record<keyof typeof form, string>> = {}
+    if (!form.name.trim()) errs.name = f.required
+    if (!form.email.trim()) errs.email = f.required
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) errs.email = f.invalidEmail
+    if (!form.date1) errs.date1 = f.required
+    if (!form.time1) errs.time1 = f.required
+    setFieldErrors(errs)
+    const first = Object.keys(errs)[0]
+    if (first) {
+      const el = document.getElementById(first)
+      el?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      el?.focus({ preventScroll: true })
       return
     }
     setError('')
@@ -124,14 +138,16 @@ export default function Apply() {
               <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted">{paid ? pay.paidBody : f.successBody}</p>
             </div>
           ) : (
-            <form onSubmit={onSubmit} className="grid gap-8 border border-line bg-ivory p-8 md:grid-cols-2 md:p-12">
+            <form onSubmit={onSubmit} noValidate className="grid gap-8 border border-line bg-ivory p-8 md:grid-cols-2 md:p-12">
               <div>
                 <label className={label} htmlFor="name">{f.name} *</label>
-                <input id="name" className={field} value={form.name} onChange={set('name')} autoComplete="name" />
+                <input id="name" className={field} value={form.name} onChange={set('name')} autoComplete="name" aria-invalid={!!fieldErrors.name} />
+                {fieldError('name')}
               </div>
               <div>
                 <label className={label} htmlFor="email">{f.email} *</label>
-                <input id="email" type="email" className={field} value={form.email} onChange={set('email')} autoComplete="email" />
+                <input id="email" type="email" className={field} value={form.email} onChange={set('email')} autoComplete="email" aria-invalid={!!fieldErrors.email} />
+                {fieldError('email')}
               </div>
               <div>
                 <label className={label} htmlFor="phone">{f.phone}</label>
@@ -181,28 +197,30 @@ export default function Apply() {
               </fieldset>
 
               <div className="md:col-span-2">
-                <label className={label} htmlFor="goals">{f.goals} *</label>
+                <label className={label} htmlFor="goals">{f.goals}</label>
                 <textarea id="goals" rows={4} className={`${field} resize-none`} value={form.goals} onChange={set('goals')} />
               </div>
 
               <fieldset className="md:col-span-2">
-                <legend className={label}>{sch.legend} *</legend>
+                <legend className={label}>{sch.legend}</legend>
                 <p className="mt-2 text-sm text-muted">{sch.hint}</p>
                 <div className="mt-6 grid gap-8 md:grid-cols-2">
                   {([['date1', 'time1', sch.first], ['date2', 'time2', sch.second]] as const).map(([d, t, title]) => (
                     <div key={d} className="border border-line p-5">
-                      <p className="text-sm font-medium text-ink">{title}</p>
+                      <p className="text-sm font-medium text-ink">{title}{d === 'date1' && ' *'}</p>
                       <div className="mt-4 grid gap-4 sm:grid-cols-2">
                         <div>
                           <label className={label} htmlFor={d}>{sch.date}</label>
-                          <input id={d} type="date" min={minDate} className={field} value={form[d]} onChange={set(d)} />
+                          <input id={d} type="date" min={minDate} className={field} value={form[d]} onChange={set(d)} aria-invalid={!!fieldErrors[d]} />
+                          {fieldError(d)}
                         </div>
                         <div>
                           <label className={label} htmlFor={t}>{sch.time}</label>
-                          <select id={t} className={field} value={form[t]} onChange={set(t)}>
+                          <select id={t} className={field} value={form[t]} onChange={set(t)} aria-invalid={!!fieldErrors[t]}>
                             <option value="">–</option>
                             {sch.timeOptions.map((o, i) => <option key={o} value={i}>{o}</option>)}
                           </select>
+                          {fieldError(t)}
                         </div>
                       </div>
                     </div>
@@ -262,7 +280,7 @@ export default function Apply() {
                     : status === 'redirecting'
                       ? pay.redirecting
                       : paymentLink
-                        ? `${pay.continue} · ${pay.amount}`
+                        ? pay.continue
                         : f.submit}
                 </button>
                 <p className="mt-4 text-xs text-muted">{f.privacy}</p>

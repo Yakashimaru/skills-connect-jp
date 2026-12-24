@@ -29,24 +29,28 @@ export default function About() {
 
       <section className="bg-ivory py-28">
         <Container>
-          {profiles === undefined ? (
-            <div className="h-96" />
-          ) : profiles.length === 0 ? (
-            <Profile eyebrow={a.founderEyebrow} name={a.placeholderName} title={a.defaultTitle} note={a.comingSoon} />
-          ) : (
-            <div className="space-y-24">
-              {profiles.map(p => (
-                <Profile
-                  key={p.id}
-                  eyebrow={a.founderEyebrow}
-                  name={ja ? p.name_ja : p.name_en}
-                  title={(ja ? p.title_ja : p.title_en) || a.defaultTitle}
-                  bio={ja ? p.bio_ja : p.bio_en}
-                  photo={p.photo_url}
-                />
-              ))}
-            </div>
-          )}
+          <div className="mx-auto max-w-4xl">
+            {profiles === undefined ? (
+              <div className="h-72" />
+            ) : (
+              <div className="divide-y divide-line border border-line bg-paper px-8 md:px-12">
+                {profiles.length === 0 ? (
+                  <Profile name={a.placeholderName} title={a.defaultTitle} bio={a.comingSoon} muted />
+                ) : (
+                  profiles.map(p => (
+                    <Profile
+                      key={p.id}
+                      name={ja ? p.name_ja : p.name_en}
+                      title={(ja ? p.title_ja : p.title_en) || a.defaultTitle}
+                      summary={ja ? p.summary_ja : p.summary_en}
+                      bio={ja ? p.bio_ja : p.bio_en}
+                      photo={p.photo_url}
+                    />
+                  ))
+                )}
+              </div>
+            )}
+          </div>
         </Container>
       </section>
 
@@ -55,46 +59,45 @@ export default function About() {
   )
 }
 
+// One row: round photo on the left, name / role / summary / bio on the right
 function Profile({
-  eyebrow,
   name,
   title,
+  summary,
   bio,
   photo,
-  note,
+  muted,
 }: {
-  eyebrow: string
   name: string
   title: string
+  summary?: string
   bio?: string
   photo?: string | null
-  note?: string
+  muted?: boolean
 }) {
   return (
-    <article className="grid items-start gap-12 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-20">
+    <article className="grid gap-8 py-12 sm:grid-cols-[9rem_1fr] sm:gap-10 md:py-14">
       {photo ? (
-        <img src={photo} alt={name} className="aspect-[4/5] w-full object-cover" />
+        <img src={photo} alt={name} className="h-36 w-36 rounded-full border border-gold/40 object-cover" />
       ) : (
         <div
-          className="flex aspect-[4/5] w-full items-center justify-center"
+          className="flex h-36 w-36 items-center justify-center rounded-full"
           style={{ background: 'linear-gradient(to bottom, #2A1418, #17090D)' }}
         >
-          <span className="font-display text-7xl text-gold/40">K</span>
+          <span className="font-display text-5xl text-gold/40">K</span>
         </div>
       )}
-      <div className="md:pt-6">
-        <p className="eyebrow">{eyebrow}</p>
-        <h2 className="mt-4 font-display text-4xl text-ink md:text-5xl">{name}</h2>
-        <p className="mt-3 text-sm font-semibold uppercase tracking-[0.15em] text-maroon">{title}</p>
-        <div className="my-8 h-px w-16 bg-gold" />
+      <div>
+        <h2 className="font-display text-4xl text-ink">{name}</h2>
+        <p className="mt-2 text-xs font-semibold uppercase tracking-[0.15em] text-maroon">{title}</p>
+        {summary && <p className="mt-5 font-display text-2xl leading-snug text-ink/90">{summary}</p>}
         {bio && (
-          <div className="space-y-5 leading-relaxed text-ink/80">
+          <div className={`mt-5 space-y-4 leading-relaxed ${muted ? 'text-sm italic text-muted' : 'text-ink/75'}`}>
             {bio.split(/\n\s*\n/).map((para, i) => (
               <p key={i}>{para}</p>
             ))}
           </div>
         )}
-        {note && <p className="text-sm italic text-muted">{note}</p>}
       </div>
     </article>
   )
