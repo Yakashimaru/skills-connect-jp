@@ -16,7 +16,7 @@ export default function Experiences() {
         eyebrow={c.experiences.eyebrow}
         title={c.experiences.title}
         body={c.experiences.body}
-        image="/the-reading-room.jpg"
+        image="reading-room.jpg"
       />
 
       <section className="bg-paper py-28">

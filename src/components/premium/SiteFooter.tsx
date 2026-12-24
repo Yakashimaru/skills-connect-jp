@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { usePremiumContent } from '../../content/premium'
+import { StorageImage } from './Sections'
 
 export default function SiteFooter() {
   const c = usePremiumContent()
@@ -15,7 +16,14 @@ export default function SiteFooter() {
     <footer className="bg-ink font-body text-ivory/70">
       <div className="mx-auto grid max-w-7xl gap-12 px-6 py-20 md:grid-cols-[2fr_1fr] lg:px-10">
         <div>
-          <img src="/logo-now-global.png" alt="NOW GLOBAL" width={600} height={276} className="h-16 w-auto" />
+          <StorageImage
+            name="logo.png"
+            alt="NOW GLOBAL"
+            width={600}
+            height={225}
+            className="h-16 w-auto"
+            fallback={<p className="font-display text-3xl tracking-[0.12em] text-ivory">NOW GLOBAL</p>}
+          />
           <p className="mt-4 max-w-xs font-display text-xl italic text-ivory/60">{c.footer.tagline}</p>
         </div>
         <div>
