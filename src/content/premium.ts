@@ -260,6 +260,9 @@ const en = {
     placeholder: 'Placeholder',
     quote: 'A short quote from a client about their experience will appear here.',
     comingSoon: 'Testimonials will be published here shortly.',
+    previous: 'Previous testimonial',
+    next: 'Next testimonial',
+    goTo: 'Show testimonial',
   },
 
   about: {
@@ -623,6 +626,9 @@ const ja: PremiumContent = {
     placeholder: '掲載準備中',
     quote: 'お客様の体験談をこちらに掲載予定です。',
     comingSoon: 'お客様の声は近日公開予定です。',
+    previous: '前のお客様の声',
+    next: '次のお客様の声',
+    goTo: 'お客様の声を表示',
   },
 
   about: {

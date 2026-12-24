@@ -62,7 +62,7 @@ export default function SiteHeader() {
             width={600}
             height={225}
             className="h-12 w-auto"
-            fallback={<span className="font-display text-2xl tracking-[0.12em]">NOW GLOBAL</span>}
+            fallback={<span className="whitespace-nowrap font-display text-xl tracking-[0.12em] md:text-2xl">NOW GLOBAL</span>}
           />
         </Link>
 
