@@ -15,7 +15,7 @@ export default function Services() {
       <PageHero
         eyebrow={c.pillarsIntro.eyebrow}
         title={c.pillarsIntro.title}
-        image="/4Lounge13.jpg"
+        image="lounge.jpg"
       />
 
       <section className="bg-paper">

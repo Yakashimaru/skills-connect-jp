@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
-import type { ReactNode } from 'react'
+import { useState, type ImgHTMLAttributes, type ReactNode } from 'react'
+import { siteImage } from '../../lib/premium'
 import { usePremiumContent, type Pillar, type Programme } from '../../content/premium'
 
 export function SectionHeading({
@@ -39,7 +40,20 @@ export function SectionHeading({
   )
 }
 
-/** Page header used on every inner page (sits under the fixed nav). */
+/** An image from the Supabase site-images bucket. Renders `fallback` (or
+ *  nothing) if the file is missing, so a gap never shows a broken icon. */
+export function StorageImage({
+  name,
+  fallback = null,
+  ...props
+}: { name: string; fallback?: ReactNode } & Omit<ImgHTMLAttributes<HTMLImageElement>, 'src'>) {
+  const [failed, setFailed] = useState(false)
+  if (failed) return <>{fallback}</>
+  return <img src={siteImage(name)} onError={() => setFailed(true)} {...props} />
+}
+
+/** Page header used on every inner page (sits under the fixed nav).
+ *  `image` is a file name in the site-images bucket. */
 export function PageHero({
   eyebrow,
   title,
@@ -55,7 +69,7 @@ export function PageHero({
     <section className="relative overflow-hidden bg-ink pb-24 pt-44 text-ivory">
       {image && (
         <>
-          <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover opacity-40" />
+          <StorageImage name={image} alt="" className="absolute inset-0 h-full w-full object-cover opacity-40" />
           <div className="absolute inset-0" style={{ background: 'linear-gradient(to bottom, rgba(23,9,13,0.8), rgba(23,9,13,0.75) 50%, #17090D)' }} />
         </>
       )}
@@ -162,7 +176,7 @@ export function ClosingCTA() {
   const c = usePremiumContent()
   return (
     <section className="relative overflow-hidden bg-maroon-deep py-28 text-ivory">
-      <img src="/4Lounge13.jpg" alt="" className="absolute inset-0 h-full w-full object-cover opacity-25" />
+      <StorageImage name="lounge.jpg" alt="" className="absolute inset-0 h-full w-full object-cover opacity-25" />
       <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, #3A0612, rgba(58,6,18,0.88) 50%, rgba(58,6,18,0.7))' }} />
       <Container className="relative text-center">
         <h2 className="mx-auto max-w-4xl font-display text-3xl leading-tight md:text-5xl">

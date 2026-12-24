@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import { usePremiumContent } from '../../content/premium'
-import { ClosingCTA, Container, PillarCard, SectionHeading, TwoLineTitle } from '../../components/premium/Sections'
+import { ClosingCTA, Container, PillarCard, SectionHeading, StorageImage, TwoLineTitle } from '../../components/premium/Sections'
 
 export default function Home() {
   const c = usePremiumContent()
@@ -49,13 +49,12 @@ export default function Home() {
           <figure className="relative mx-auto w-full max-w-[26rem]">
             {/* offset gold frame */}
             <div className="absolute inset-0 translate-x-4 translate-y-4 rounded-t-full border border-gold/50" />
-            <div className="relative aspect-[3/4] overflow-hidden rounded-t-full">
-              <img
-                src="/hero-tokyo-lounge.jpg"
-                alt=""
-                className="h-full w-full object-cover"
-                style={{ objectPosition: 'center 40%' }}
-              />
+            <div
+              className="relative aspect-[3/4] overflow-hidden rounded-t-full"
+              style={{ background: 'linear-gradient(to bottom, #2A1418, #17090D)' }}
+            >
+              {/* site-images/hero.jpg; the dark background shows if it is missing */}
+              <StorageImage name="hero.jpg" alt="" fetchPriority="high" className="h-full w-full object-cover" />
             </div>
           </figure>
         </Container>

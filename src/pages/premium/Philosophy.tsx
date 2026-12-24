@@ -15,7 +15,7 @@ export default function Philosophy() {
       <PageHero
         eyebrow={c.philosophy.eyebrow}
         title={c.philosophy.title}
-        image="/the-reading-room.jpg"
+        image="reading-room.jpg"
       />
 
       <section className="bg-ivory py-28">

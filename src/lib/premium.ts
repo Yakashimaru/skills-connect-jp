@@ -1,5 +1,11 @@
 import { supabase } from './supabase'
 
+// Public URL of an image in the site-images bucket. Swap an image by
+// re-uploading a file with the same name; no deploy needed.
+export function siteImage(name: string) {
+  return supabase.storage.from('site-images').getPublicUrl(name).data.publicUrl
+}
+
 export type SiteProfile = {
   id: string
   name_en: string

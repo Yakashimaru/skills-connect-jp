@@ -2,6 +2,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { PREMIUM_LANGS, usePremiumContent } from '../../content/premium'
+import { StorageImage } from './Sections'
 
 function LangToggle() {
   const { i18n } = useTranslation()
@@ -55,7 +56,14 @@ export default function SiteHeader() {
     >
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-10">
         <Link to="/" aria-label="NOW GLOBAL">
-          <img src="/logo-now-global.png" alt="NOW GLOBAL" width={600} height={276} className="h-12 w-auto" />
+          <StorageImage
+            name="logo.png"
+            alt="NOW GLOBAL"
+            width={600}
+            height={225}
+            className="h-12 w-auto"
+            fallback={<span className="font-display text-2xl tracking-[0.12em]">NOW GLOBAL</span>}
+          />
         </Link>
 
         <nav className="hidden items-center gap-9 lg:flex">
