@@ -43,7 +43,7 @@ export default function SiteHeader() {
   const links = [
     { to: '/philosophy', label: c.nav.philosophy },
     { to: '/services', label: c.nav.services },
-    { to: '/coaches', label: c.nav.coaches },
+    { to: '/about', label: c.nav.about },
     { to: '/testimonials', label: c.nav.testimonials },
   ]
 

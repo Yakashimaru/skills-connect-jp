@@ -25,7 +25,7 @@ const en = {
     philosophy: 'Philosophy',
     services: 'Services',
     membership: 'Membership',
-    coaches: 'Coaches',
+    about: 'About',
     testimonials: 'Testimonials',
     experiences: 'Experiences',
     apply: 'Apply',
@@ -261,17 +261,29 @@ const en = {
     comingSoon: 'Testimonials will be published here shortly.',
   },
 
-  coaches: {
-    eyebrow: 'Our coaches',
+  about: {
+    title: 'About',
+    heroTitle: 'About Kaiyui',
     body:
-      'A carefully curated team of high-calibre coaches with outstanding academic backgrounds, experience at leading companies, and exceptional communication and relationship-building skills.',
-    profiles: [
-      { role: 'Executive Communication', focus: 'Presentations, board-level English, public speaking' },
-      { role: 'Negotiation & Business', focus: 'Deal-making, cross-border partnerships, investor meetings' },
-      { role: 'Leadership & Mentorship', focus: 'Mindset, goal-setting, career and business direction' },
-    ],
-    placeholder: 'Coach profile',
-    comingSoon: 'Full coach profiles will be introduced shortly.',
+      'Kaiyui was founded to give ambitious individuals a gateway to a bigger world, through English, mentorship and international connections.',
+    founderEyebrow: 'Founder',
+    defaultTitle: 'Founder & Representative · Consultant',
+    placeholderName: 'Profile coming soon',
+    comingSoon: 'Our founder’s full profile will be introduced shortly.',
+  },
+
+  members: {
+    eyebrow: 'Private access',
+    title: 'Membership',
+    codeLabel: 'Access code',
+    submit: 'Enter',
+    checking: 'Checking…',
+    invalid: 'Incorrect code.',
+    error: 'Something went wrong. Please try again.',
+    pay: 'Proceed to payment',
+    payLater: 'Payment details will be sent by email',
+    secure: 'Secure payment by Stripe',
+    exit: 'Close this page',
   },
 
   experiences: {
@@ -387,7 +399,7 @@ const ja: PremiumContent = {
     philosophy: '理念',
     services: 'サービス',
     membership: 'メンバーシップ',
-    coaches: 'コーチ',
+    about: '私たちについて',
     testimonials: 'お客様の声',
     experiences: '体験',
     apply: 'お申し込み',
@@ -433,7 +445,7 @@ const ja: PremiumContent = {
       number: '02',
       title: 'パーソナルメンターシップ',
       summary:
-        '信頼できるメンターとともに、人生の課題に向き合い、多様な視点に触れ、成長と新たな可能性・機会につながる気づきを得ていただけます。',
+        '信頼できるメンターとともに、人生の課題に向き合い、多様な視点に触れ、成長と新たな可能性・機会につながる気づきを得られます。',
       points: [
         'パーソナルガイダンスと自己成長',
         'リーダーシップとマインドセット',
@@ -544,8 +556,8 @@ const ja: PremiumContent = {
       recommended: true,
       features: [
         '3ヶ月プランのすべての内容',
-        '厳選された海外体験の旅',
-        '厳選された交流会・国際イベントへのご招待',
+        '厳選された海外トリップ',
+        '交流会・国際イベントへのご招待',
       ],
     },
     {
@@ -566,10 +578,10 @@ const ja: PremiumContent = {
   addOns: {
     eyebrow: '追加サービス',
     title: 'あなたに合わせて',
-    note: '海外トリップ、カンファレンス、航空券、宿泊は別途手配となり、ご入会前に内容を確認させていただきます。',
+    note: '海外トリップ、カンファレンス、航空券、宿泊は別途手配となり、ご入会前に内容をご確認いただきます。',
     rows: [
       ['初回カウンセリング', '¥10,000'],
-      ['追加コーチング', '¥30,000 / 時間'],
+      ['追加コーチング', '1時間 ¥30,000'],
       ['プライベート集中コーチング', '個別お見積もり'],
       ['海外トリップ', '別途パッケージ'],
       ['ビジネスカンファレンス', '別途料金'],
@@ -612,17 +624,29 @@ const ja: PremiumContent = {
     comingSoon: 'お客様の声は近日公開予定です。',
   },
 
-  coaches: {
-    eyebrow: 'コーチ紹介',
+  about: {
+    title: '私たちについて',
+    heroTitle: 'Kaiyuiについて',
     body:
-      '厳選された一流のコーチ陣。優れた学歴、トップ企業での実務経験、卓越したコミュニケーション力と信頼関係を築く力を兼ね備えています。',
-    profiles: [
-      { role: 'エグゼクティブコミュニケーション', focus: 'プレゼンテーション、経営層向け英語、パブリックスピーキング' },
-      { role: '交渉＆ビジネス', focus: '商談、海外パートナーシップ、投資家ミーティング' },
-      { role: 'リーダーシップ＆メンターシップ', focus: 'マインドセット、目標設定、キャリアと事業の方向性' },
-    ],
-    placeholder: 'コーチプロフィール',
-    comingSoon: 'コーチの詳しいプロフィールは近日公開予定です。',
+      'Kaiyuiは、英語、メンターシップ、そして国際的なつながりを通じて、志ある方に、より大きな世界への扉を開くために生まれました。',
+    founderEyebrow: '創業者',
+    defaultTitle: '創業者・代表／コンサルタント',
+    placeholderName: 'プロフィール準備中',
+    comingSoon: '代表の詳しいプロフィールは近日公開予定です。',
+  },
+
+  members: {
+    eyebrow: '限定公開',
+    title: 'メンバーシップ',
+    codeLabel: 'アクセスコード',
+    submit: '開く',
+    checking: '確認中…',
+    invalid: 'コードが正しくありません。もう一度ご入力ください。',
+    error: 'エラーが発生しました。もう一度お試しください。',
+    pay: 'お支払いへ進む',
+    payLater: 'お支払い方法はメールにてご案内します',
+    secure: 'Stripeによる安全な決済',
+    exit: 'ページを閉じる',
   },
 
   experiences: {
@@ -693,7 +717,7 @@ const ja: PremiumContent = {
       item: '初回カウンセリング',
       amount: '¥10,000',
       note: 'ご予約確定のため、事前にお支払いいただきます。',
-      button: '¥10,000を支払う',
+      button: '¥10,000をお支払い',
       soon: 'オンライン決済は近日対応予定',
       secure: 'Stripeによる安全な決済',
       interim: '現在は、お申し込み後に安全なお支払いリンクをメールでお送りします。',

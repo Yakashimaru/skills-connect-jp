@@ -6,7 +6,7 @@ export default function SiteFooter() {
   const links = [
     { to: '/philosophy', label: c.nav.philosophy },
     { to: '/services', label: c.nav.services },
-    { to: '/coaches', label: c.nav.coaches },
+    { to: '/about', label: c.nav.about },
     { to: '/testimonials', label: c.nav.testimonials },
     { to: '/apply', label: c.nav.apply },
   ]

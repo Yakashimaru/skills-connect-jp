@@ -109,7 +109,17 @@ export function PillarCard({ pillar, detailed = false }: { pillar: Pillar; detai
   )
 }
 
-export function ProgrammeCard({ programme }: { programme: Programme }) {
+// `price` and `action` are used on the private members page; without them
+// the card links to the application form.
+export function ProgrammeCard({
+  programme,
+  price,
+  action,
+}: {
+  programme: Programme
+  price?: string
+  action?: ReactNode
+}) {
   const c = usePremiumContent()
   const featured = !!programme.recommended
   return (
@@ -126,6 +136,7 @@ export function ProgrammeCard({ programme }: { programme: Programme }) {
       <p className="eyebrow">{programme.tier}</p>
       <h3 className="mt-4 font-display text-3xl">{programme.duration}</h3>
       <p className={`mt-3 text-sm ${featured ? 'text-ivory/60' : 'text-muted'}`}>{programme.sessions}</p>
+      {price && <p className={`mt-6 font-display text-2xl ${featured ? 'text-gold-light' : 'text-maroon'}`}>{price}</p>}
       <div className={`my-8 h-px ${featured ? 'bg-white/15' : 'bg-line'}`} />
       <ul className="flex-1 space-y-4 text-sm">
         {programme.features.map(f => (
@@ -135,12 +146,14 @@ export function ProgrammeCard({ programme }: { programme: Programme }) {
           </li>
         ))}
       </ul>
-      <Link
-        to={`/apply?programme=${programme.id}`}
-        className={`mt-10 ${featured ? 'btn-gold' : 'btn-outline text-ink'}`}
-      >
-        {c.membershipIntro.cta}
-      </Link>
+      {action ?? (
+        <Link
+          to={`/apply?programme=${programme.id}`}
+          className={`mt-10 ${featured ? 'btn-gold' : 'btn-outline text-ink'}`}
+        >
+          {c.membershipIntro.cta}
+        </Link>
+      )}
     </article>
   )
 }
