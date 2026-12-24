@@ -1,7 +1,7 @@
 import { Helmet } from 'react-helmet-async'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { usePremiumContent } from '../../content/premium'
+import { usePremiumContent, type PremiumContent } from '../../content/premium'
 import { fetchTestimonials, type Testimonial } from '../../lib/premium'
 import { ClosingCTA, Container, PageHero } from '../../components/premium/Sections'
 
@@ -46,32 +46,130 @@ export default function Testimonials() {
               <p className="mt-10 text-center text-sm italic text-muted">{t.comingSoon}</p>
             </>
           ) : (
-            // One centred column: each testimonial reads as a pull-quote, so
-            // texts of different lengths never leave gaps
-            <div className="mx-auto max-w-3xl divide-y divide-gold/30">
-              {items.map(item => {
-                const role = ja ? item.role_ja : item.role_en
-                return (
-                  <figure key={item.id} className="py-16 first:pt-0 last:pb-0 md:text-center">
-                    <span aria-hidden="true" className="block font-display text-6xl leading-[0.6] text-gold">“</span>
-                    <blockquote className="mt-6 space-y-5 font-display text-lg leading-relaxed text-ink/90 md:text-2xl">
-                      {(ja ? item.quote_ja : item.quote_en).split(/\n\s*\n/).map((para, i) => (
-                        <p key={i}>{para}</p>
-                      ))}
-                    </blockquote>
-                    <figcaption className="mt-8">
-                      <p className="text-sm font-semibold uppercase tracking-[0.2em] text-ink">{ja ? item.name_ja : item.name_en}</p>
-                      {role && <p className="mt-1 text-xs uppercase tracking-[0.15em] text-maroon">{role}</p>}
-                    </figcaption>
-                  </figure>
-                )
-              })}
-            </div>
+            <Carousel items={items} ja={ja} labels={t} />
           )}
         </Container>
       </section>
 
       <ClosingCTA />
     </>
+  )
+}
+
+const AUTO_ADVANCE_MS = 9000
+
+// One testimonial at a time, fading to the next every few seconds. All
+// slides share one grid cell, so the box is as tall as the longest quote
+// and the page never jumps. Pauses on hover/focus and for reduced motion.
+function Carousel({
+  items,
+  ja,
+  labels,
+}: {
+  items: Testimonial[]
+  ja: boolean
+  labels: PremiumContent['testimonials']
+}) {
+  const [index, setIndex] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const count = items.length
+  const go = useCallback((step: number) => setIndex(i => (i + step + count) % count), [count])
+
+  useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (paused || reduced || count < 2) return
+    const id = window.setTimeout(() => go(1), AUTO_ADVANCE_MS)
+    return () => window.clearTimeout(id)
+  }, [index, paused, count, go])
+
+  const arrow = 'hidden h-12 w-12 shrink-0 items-center justify-center rounded-full border border-gold/40 text-gold transition-colors hover:bg-gold hover:text-ink md:flex'
+
+  return (
+    <div
+      className="mx-auto max-w-7xl"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+      aria-roledescription="carousel"
+    >
+      <div className="flex items-center gap-6 lg:gap-12">
+        {count > 1 && (
+          <button type="button" onClick={() => go(-1)} aria-label={labels.previous} className={arrow}>
+            <span aria-hidden="true">←</span>
+          </button>
+        )}
+
+        {/* Framed card: thin gold border with a fainter inner frame */}
+        <div className="relative flex-1 border border-gold/50 bg-paper px-8 py-16 sm:px-14 md:px-24 md:py-16 lg:px-32">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-2 border border-gold/20 md:inset-3" />
+          <div className="relative grid">
+          {items.map((item, i) => {
+            const role = ja ? item.role_ja : item.role_en
+            const active = i === index
+            return (
+              <figure
+                key={item.id}
+                aria-hidden={!active}
+                className={`col-start-1 row-start-1 flex h-full flex-col items-center justify-center text-center transition-opacity duration-700 ${
+                  active ? 'opacity-100' : 'pointer-events-none opacity-0'
+                }`}
+              >
+                {/* Opening and closing marks mirror each other around the
+                    text: beside the first and last lines on wider screens,
+                    just above and below it on phones */}
+                <div className="relative w-full max-w-4xl">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-14 left-0 select-none font-display text-[6rem] leading-none text-gold/20 md:-left-16 md:-top-11 md:text-[8rem]"
+                >
+                  “
+                </span>
+                <blockquote className="space-y-5 font-display text-lg leading-relaxed text-ink/85 md:text-[1.4rem]">
+                  {(ja ? item.quote_ja : item.quote_en).split(/\n\s*\n/).map((para, j) => (
+                    <p key={j}>{para}</p>
+                  ))}
+                </blockquote>
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-20 right-0 select-none font-display text-[6rem] leading-none text-gold/20 md:-right-16 md:-bottom-[5.25rem] md:text-[8rem]"
+                >
+                  ”
+                </span>
+                </div>
+                <figcaption className="mt-8 flex flex-col items-center">
+                  <span aria-hidden="true" className="mb-5 h-px w-12 bg-gold" />
+                  <p className="font-display text-4xl italic text-ink">{ja ? item.name_ja : item.name_en}</p>
+                  {role && <p className="mt-2 text-xs uppercase tracking-[0.2em] text-maroon">{role}</p>}
+                </figcaption>
+              </figure>
+            )
+          })}
+          </div>
+        </div>
+
+        {count > 1 && (
+          <button type="button" onClick={() => go(1)} aria-label={labels.next} className={arrow}>
+            <span aria-hidden="true">→</span>
+          </button>
+        )}
+      </div>
+
+      {count > 1 && (
+        <div className="mt-12 flex items-center justify-center gap-3">
+          {/* Arrows are hidden on phones; dots work everywhere */}
+          {items.map((item, i) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setIndex(i)}
+              aria-label={`${labels.goTo} ${i + 1}`}
+              aria-current={i === index}
+              className={`h-2 rounded-full transition-all ${i === index ? 'w-8 bg-gold' : 'w-2 bg-gold/30 hover:bg-gold/60'}`}
+            />
+          ))}
+        </div>
+      )}
+    </div>
   )
 }
