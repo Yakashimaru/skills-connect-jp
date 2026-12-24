@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useEffect } from 'react'
+import { createContext, startTransition, useContext, useState, useEffect } from 'react'
 import type { User } from '@supabase/supabase-js'
 import * as authService from '../lib/auth'
 import { getProfile, updateProfile } from '../lib/profiles'
@@ -31,12 +31,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [profile, setProfile] = useState<Profile | null>(null)
   const [loading, setLoading] = useState(true)
 
+  // The first update is a transition because it can arrive before a prerendered
+  // page has hydrated; an urgent update would make React discard its HTML.
   useEffect(() => {
     authService.getSession().then(async (session) => {
       const currentUser = session?.user ?? null
-      setUser(currentUser)
-      if (currentUser) setProfile(await getProfile(currentUser.id))
-      setLoading(false)
+      const currentProfile = currentUser ? await getProfile(currentUser.id) : null
+      startTransition(() => {
+        setUser(currentUser)
+        if (currentUser) setProfile(currentProfile)
+        setLoading(false)
+      })
     })
 
     const { data: { subscription } } = authService.onAuthStateChange(async (u) => {

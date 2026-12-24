@@ -1,16 +1,13 @@
-import { Helmet } from 'react-helmet-async'
 import { usePremiumContent } from '../../content/premium'
 import { ClosingCTA, Container, PageHero } from '../../components/premium/Sections'
+import { Seo } from '../../components/premium/Seo'
 
 export default function Philosophy() {
   const c = usePremiumContent()
 
   return (
     <>
-      <Helmet>
-        <title>{`${c.philosophy.eyebrow} – NOW GLOBAL`}</title>
-        <meta name="description" content={c.philosophy.intro} />
-      </Helmet>
+      <Seo path="/philosophy" />
 
       <PageHero
         eyebrow={c.philosophy.eyebrow}

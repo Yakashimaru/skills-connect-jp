@@ -1,15 +1,14 @@
-import { Helmet } from 'react-helmet-async'
 import { useEffect, useState } from 'react'
-import { useTranslation } from 'react-i18next'
+import { useLang } from '../../lib/locale'
 import { usePremiumContent } from '../../content/premium'
 import { fetchSiteProfiles, type SiteProfile } from '../../lib/premium'
 import { ClosingCTA, Container, PageHero } from '../../components/premium/Sections'
+import { Seo } from '../../components/premium/Seo'
 
 export default function About() {
   const c = usePremiumContent()
   const a = c.about
-  const { i18n } = useTranslation()
-  const ja = (i18n.resolvedLanguage ?? 'en').startsWith('ja')
+  const ja = useLang() === 'ja'
 
   // Profiles come from Supabase so names and photos stay out of the repo.
   // undefined = loading, [] = none published (or Supabase unavailable).
@@ -20,10 +19,7 @@ export default function About() {
 
   return (
     <>
-      <Helmet>
-        <title>{`${a.title} – NOW GLOBAL`}</title>
-        <meta name="description" content={a.body} />
-      </Helmet>
+      <Seo path="/about" />
 
       <PageHero title={a.heroTitle} body={a.body} />
 

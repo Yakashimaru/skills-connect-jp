@@ -1,24 +1,27 @@
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { useEffect, useState } from 'react'
-import { useTranslation } from 'react-i18next'
 import { PREMIUM_LANGS, usePremiumContent } from '../../content/premium'
+import { localePath, stripLang, useLang, useLocalePath } from '../../lib/locale'
 import { StorageImage } from './Sections'
 
+// Real links, so search engines can follow them to the other language
 function LangToggle() {
-  const { i18n } = useTranslation()
-  const current = (i18n.resolvedLanguage ?? 'en').slice(0, 2)
+  const current = useLang()
+  const { pathname, search } = useLocation()
   return (
     <div className="flex items-center gap-2 text-[0.72rem] tracking-[0.15em]">
       {PREMIUM_LANGS.map((l, i) => (
         <span key={l.code} className="flex items-center gap-2">
           {i > 0 && <span className="text-ivory/30">/</span>}
-          <button
-            onClick={() => i18n.changeLanguage(l.code)}
+          <Link
+            to={{ pathname: localePath(stripLang(pathname), l.code), search }}
+            hrefLang={l.code}
+            lang={l.code}
             className={current === l.code ? 'text-gold-light' : 'text-ivory/60 hover:text-ivory'}
-            aria-pressed={current === l.code}
+            aria-current={current === l.code ? 'true' : undefined}
           >
             {l.label}
-          </button>
+          </Link>
         </span>
       ))}
     </div>
@@ -28,11 +31,12 @@ function LangToggle() {
 export default function SiteHeader() {
   const c = usePremiumContent()
   const { pathname } = useLocation()
+  const to = useLocalePath()
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 
   // Transparent over the home hero, solid everywhere else / once scrolled
-  const overHero = pathname === '/' && !scrolled && !open
+  const overHero = stripLang(pathname) === '/' && !scrolled && !open
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40)
@@ -55,7 +59,7 @@ export default function SiteHeader() {
       }`}
     >
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-10">
-        <Link to="/" aria-label="NOW GLOBAL">
+        <Link to={to('/')} aria-label="NOW GLOBAL">
           <StorageImage
             name="logo.png"
             alt="NOW GLOBAL"
@@ -70,7 +74,7 @@ export default function SiteHeader() {
           {links.map(l => (
             <NavLink
               key={l.to}
-              to={l.to}
+              to={to(l.to)}
               className={({ isActive }) =>
                 `text-[0.72rem] font-medium uppercase tracking-[0.2em] transition-colors hover:text-gold-light ${
                   isActive ? 'text-gold-light' : 'text-ivory/80'
@@ -84,7 +88,7 @@ export default function SiteHeader() {
 
         <div className="hidden items-center gap-6 lg:flex">
           <LangToggle />
-          <Link to="/apply" className="btn-gold px-6 py-3">
+          <Link to={to('/apply')} className="btn-gold px-6 py-3">
             {c.nav.apply}
           </Link>
         </div>
@@ -107,7 +111,7 @@ export default function SiteHeader() {
             {links.map(l => (
               <NavLink
                 key={l.to}
-                to={l.to}
+                to={to(l.to)}
                 onClick={() => setOpen(false)}
                 className="border-b border-white/10 py-4 font-display text-2xl text-ivory"
               >
@@ -116,7 +120,7 @@ export default function SiteHeader() {
             ))}
           </nav>
           <div className="mt-8 flex flex-col gap-4">
-            <Link to="/apply" onClick={() => setOpen(false)} className="btn-gold w-full">
+            <Link to={to('/apply')} onClick={() => setOpen(false)} className="btn-gold w-full">
               {c.nav.apply}
             </Link>
           </div>

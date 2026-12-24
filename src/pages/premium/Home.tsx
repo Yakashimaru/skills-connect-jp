@@ -1,18 +1,16 @@
 import { Link } from 'react-router-dom'
-import { Helmet } from 'react-helmet-async'
+import { useLocalePath } from '../../lib/locale'
 import { usePremiumContent } from '../../content/premium'
 import { ClosingCTA, Container, PillarCard, SectionHeading, StorageImage, TwoLineTitle } from '../../components/premium/Sections'
+import { Seo } from '../../components/premium/Seo'
 
 export default function Home() {
   const c = usePremiumContent()
+  const to = useLocalePath()
 
   return (
     <>
-      <Helmet>
-        <title>{`NOW GLOBAL – ${c.hero.title}`}</title>
-        <meta name="description" content={c.hero.metaDescription} />
-        <link rel="canonical" href="https://www.kaiyui.com/" />
-      </Helmet>
+      <Seo path="/" />
 
       {/* Hero */}
       {/* Text sits on solid colour for legibility; the photo is framed at
@@ -37,10 +35,10 @@ export default function Home() {
               ))}
             </p>
             <div className="mt-12 flex flex-wrap gap-4">
-              <Link to="/apply" className="btn-gold">
+              <Link to={to('/apply')} className="btn-gold">
                 {c.hero.primary}
               </Link>
-              <Link to="/services" className="btn-outline text-ivory">
+              <Link to={to('/services')} className="btn-outline text-ivory">
                 {c.hero.secondary}
               </Link>
             </div>
@@ -54,7 +52,7 @@ export default function Home() {
               style={{ background: 'linear-gradient(to bottom, #2A1418, #17090D)' }}
             >
               {/* site-images/hero.jpg; the dark background shows if it is missing */}
-              <StorageImage name="hero.jpg" alt="" fetchPriority="high" className="h-full w-full object-cover" />
+              <StorageImage name="hero.jpg" alt={c.hero.imageAlt} fetchPriority="high" className="h-full w-full object-cover" />
             </div>
           </figure>
         </Container>
@@ -86,7 +84,7 @@ export default function Home() {
         <Container>
           <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
             <SectionHeading rule gold title={c.pillarsIntro.title} />
-            <Link to="/services" className="btn-outline shrink-0 text-ink">
+            <Link to={to('/services')} className="btn-outline shrink-0 text-ink">
               {c.nav.services}
             </Link>
           </div>

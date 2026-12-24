@@ -1,7 +1,7 @@
 // Copy for the premium membership site.
 // One object per language; add `ja` with the same shape and usePremiumContent()
 // will pick it up automatically.
-import { useTranslation } from 'react-i18next'
+import { useLang, type Lang } from '../lib/locale'
 
 export type Programme = {
   id: '3m' | '6m' | '12m'
@@ -37,9 +37,7 @@ const en = {
     eyebrow: 'By application only',
     title: 'Grow beyond borders.',
     subtitle: 'Master English. Open doors to greater opportunities.',
-    // Not shown on the page; used for the meta description only
-    metaDescription:
-      'A gateway to a bigger world, not another English school. Elite English coaching, personal mentorship, international experiences and global business networking.',
+    imageAlt: 'World landmarks along the water at dusk beneath a glowing globe',
     primary: 'Book a consultation',
     secondary: 'Explore services',
   },
@@ -54,8 +52,6 @@ const en = {
   pillarsIntro: {
     eyebrow: 'Services',
     title: 'What we offer',
-    metaDescription:
-      'Elite English coaching, personal mentorship, international experiences and global business networking.',
   },
 
   pillars: [
@@ -226,9 +222,6 @@ const en = {
   philosophy: {
     eyebrow: 'Our philosophy',
     title: 'Beyond language. Beyond borders.',
-    // Not shown on the page; used for the meta description only
-    intro:
-      'Busy leaders don’t need another English class. They need the confidence to walk into any room in the world, and the relationships that make the journey worthwhile.',
     principles: [
       {
         title: 'Transformation',
@@ -321,9 +314,6 @@ const en = {
 
   apply: {
     title: 'Apply',
-    // Not shown on the page; used for the meta description only
-    metaDescription:
-      'Membership is by application. Apply for a private consultation to discuss your goals and the right programme.',
     form: {
       name: 'Full name',
       email: 'Email',
@@ -393,6 +383,12 @@ const en = {
     explore: 'Explore',
     rights: 'All rights reserved.',
   },
+
+  notFound: {
+    title: 'Page not found',
+    body: 'The page you are looking for does not exist or has moved.',
+    button: 'Back to home',
+  },
 }
 
 export type PremiumContent = typeof en
@@ -414,8 +410,7 @@ const ja: PremiumContent = {
     eyebrow: '審査制メンバーシップ',
     title: '国境を越えて、成長する。',
     subtitle: '英語を極める。さらなる可能性への扉をひらく。',
-    metaDescription:
-      'より大きな世界への扉。ただの英会話スクールではありません。エリート英語コーチング、パーソナルメンターシップ、海外体験、グローバルビジネスネットワーキング。',
+    imageAlt: '光る地球儀の下、夕暮れの水辺に並ぶ世界の名所',
     primary: 'カウンセリングを予約',
     secondary: 'サービスを見る',
   },
@@ -429,7 +424,6 @@ const ja: PremiumContent = {
   pillarsIntro: {
     eyebrow: 'サービス',
     title: 'サービス内容',
-    metaDescription: 'エリート英語コーチング、パーソナルメンターシップ、海外体験、グローバルビジネスネットワーキング。',
   },
 
   pillars: [
@@ -595,8 +589,6 @@ const ja: PremiumContent = {
   philosophy: {
     eyebrow: '私たちの理念',
     title: '言葉を超えて。国境を越えて。',
-    intro:
-      '多忙なリーダーに必要なのは、もうひとつの英会話レッスンではありません。世界のどんな場にも臆せず臨める自信と、その旅を価値あるものにする人とのつながりです。',
     principles: [
       {
         title: '変革',
@@ -686,7 +678,6 @@ const ja: PremiumContent = {
 
   apply: {
     title: 'お申し込み',
-    metaDescription: 'ご入会は審査制です。個別カウンセリングにお申し込みいただき、目標と最適なプログラムについてご相談ください。',
     form: {
       name: 'お名前',
       email: 'メールアドレス',
@@ -747,9 +738,15 @@ const ja: PremiumContent = {
     explore: 'メニュー',
     rights: 'All rights reserved.',
   },
+
+  notFound: {
+    title: 'ページが見つかりません',
+    body: 'お探しのページは存在しないか、移動した可能性があります。',
+    button: 'ホームへ戻る',
+  },
 }
 
-const content: Record<string, PremiumContent> = { en, ja }
+const content: Record<Lang, PremiumContent> = { en, ja }
 
 export const PREMIUM_LANGS = [
   { code: 'en', label: 'EN' },
@@ -757,7 +754,5 @@ export const PREMIUM_LANGS = [
 ] as const
 
 export function usePremiumContent(): PremiumContent {
-  const { i18n } = useTranslation()
-  const lang = (i18n.resolvedLanguage ?? i18n.language ?? 'en').slice(0, 2)
-  return content[lang] ?? en
+  return content[useLang()]
 }

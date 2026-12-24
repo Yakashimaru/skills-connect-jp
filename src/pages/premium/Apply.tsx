@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { useTranslation } from 'react-i18next'
-import { Helmet } from 'react-helmet-async'
 import { usePremiumContent } from '../../content/premium'
 import { Container } from '../../components/premium/Sections'
+import { Seo } from '../../components/premium/Seo'
 import { submitContact } from '../../lib/contact'
+import { useLang } from '../../lib/locale'
+import { useHydrated } from '../../lib/useHydrated'
 
 const field =
   'w-full border-0 border-b border-line bg-transparent px-0 py-3 text-ink placeholder:text-muted/60 focus:border-gold focus:outline-none focus:ring-0'
@@ -23,11 +24,11 @@ function tomorrow() {
 
 export default function Apply() {
   const c = usePremiumContent()
-  const { i18n } = useTranslation()
+  const lang = useLang()
   const f = c.apply.form
   const sch = c.apply.schedule
   const pay = c.apply.payment
-  const minDate = tomorrow()
+  const minDate = useHydrated() ? tomorrow() : undefined
   const [params] = useSearchParams()
   const paid = params.get('paid') === '1'
   const initialProgramme = c.programmes.some(p => p.id === params.get('programme')) ? params.get('programme')! : ''
@@ -109,7 +110,7 @@ export default function Apply() {
       setStatus('redirecting')
       const url = new URL(paymentLink)
       url.searchParams.set('prefilled_email', form.email.trim())
-      url.searchParams.set('locale', (i18n.resolvedLanguage ?? 'en').startsWith('ja') ? 'ja' : 'en')
+      url.searchParams.set('locale', lang)
       window.location.href = url.toString()
     } else {
       setStatus('sent')
@@ -118,10 +119,7 @@ export default function Apply() {
 
   return (
     <>
-      <Helmet>
-        <title>{`${c.cta.button} – NOW GLOBAL`}</title>
-        <meta name="description" content={c.apply.metaDescription} />
-      </Helmet>
+      <Seo path="/apply" />
 
       <section className="bg-ink pb-16 pt-44 text-ivory">
         <Container>

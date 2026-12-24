@@ -1,9 +1,13 @@
 import { Link } from 'react-router-dom'
 import { usePremiumContent } from '../../content/premium'
+import { useLocalePath } from '../../lib/locale'
+import { useHydrated } from '../../lib/useHydrated'
 import { StorageImage } from './Sections'
 
 export default function SiteFooter() {
   const c = usePremiumContent()
+  const to = useLocalePath()
+  const hydrated = useHydrated()
   const links = [
     { to: '/philosophy', label: c.nav.philosophy },
     { to: '/services', label: c.nav.services },
@@ -18,6 +22,7 @@ export default function SiteFooter() {
         <div>
           <StorageImage
             name="logo.png"
+            loading="lazy"
             alt="NOW GLOBAL"
             width={600}
             height={225}
@@ -31,7 +36,7 @@ export default function SiteFooter() {
           <ul className="space-y-3 text-sm">
             {links.map(l => (
               <li key={l.to}>
-                <Link to={l.to} className="hover:text-gold-light">
+                <Link to={to(l.to)} className="hover:text-gold-light">
                   {l.label}
                 </Link>
               </li>
@@ -41,7 +46,7 @@ export default function SiteFooter() {
       </div>
       <div className="border-t border-white/10">
         <p className="mx-auto max-w-7xl px-6 py-6 text-xs tracking-wide text-ivory/40 lg:px-10">
-          © {new Date().getFullYear()} NOW GLOBAL. {c.footer.rights}
+          © {hydrated && `${new Date().getFullYear()} `}NOW GLOBAL. {c.footer.rights}
         </p>
       </div>
     </footer>

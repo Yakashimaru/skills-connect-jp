@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useState, type ImgHTMLAttributes, type ReactNode } from 'react'
+import { useLocalePath } from '../../lib/locale'
 import { siteImage } from '../../lib/premium'
 import { usePremiumContent, type Pillar, type Programme } from '../../content/premium'
 
@@ -49,7 +50,17 @@ export function StorageImage({
 }: { name: string; fallback?: ReactNode } & Omit<ImgHTMLAttributes<HTMLImageElement>, 'src'>) {
   const [failed, setFailed] = useState(false)
   if (failed) return <>{fallback}</>
-  return <img src={siteImage(name)} onError={() => setFailed(true)} {...props} />
+  return (
+    <img
+      src={siteImage(name)}
+      onError={() => setFailed(true)}
+      // In prerendered pages the image can fail before React is listening
+      ref={img => {
+        if (img?.complete && img.naturalWidth === 0) setFailed(true)
+      }}
+      {...props}
+    />
+  )
 }
 
 /** Page header used on every inner page (sits under the fixed nav).
@@ -135,6 +146,7 @@ export function ProgrammeCard({
   action?: ReactNode
 }) {
   const c = usePremiumContent()
+  const to = useLocalePath()
   const featured = !!programme.recommended
   return (
     <article
@@ -162,7 +174,7 @@ export function ProgrammeCard({
       </ul>
       {action ?? (
         <Link
-          to={`/apply?programme=${programme.id}`}
+          to={to(`/apply?programme=${programme.id}`)}
           className={`mt-10 ${featured ? 'btn-gold' : 'btn-outline text-ink'}`}
         >
           {c.membershipIntro.cta}
@@ -174,16 +186,17 @@ export function ProgrammeCard({
 
 export function ClosingCTA() {
   const c = usePremiumContent()
+  const to = useLocalePath()
   return (
     <section className="relative overflow-hidden bg-maroon-deep py-28 text-ivory">
-      <StorageImage name="lounge.jpg" alt="" className="absolute inset-0 h-full w-full object-cover opacity-25" />
+      <StorageImage name="lounge.jpg" alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-25" />
       <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, #3A0612, rgba(58,6,18,0.88) 50%, rgba(58,6,18,0.7))' }} />
       <Container className="relative text-center">
         <h2 className="mx-auto max-w-4xl font-display text-3xl leading-tight md:text-5xl">
           {c.cta.title}
           <span className="block">{c.cta.body}</span>
         </h2>
-        <Link to="/apply" className="btn-gold mt-10">
+        <Link to={to('/apply')} className="btn-gold mt-10">
           {c.cta.button}
         </Link>
       </Container>

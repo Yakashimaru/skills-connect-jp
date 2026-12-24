@@ -6,6 +6,9 @@ Implementation details, architectural decisions, and challenges encountered buil
 
 ## Architecture
 
+**SEO and prerendering**
+The premium pages have one URL per language (`/services`, `/ja/services`). `npm run build` ends with `scripts/prerender.mjs`, which writes full HTML for every page listed in `src/content/seo.ts`, plus `sitemap.xml`, `404.html` and `app.html` (the empty shell for private and legacy routes). To add a public page, add its route and an entry in `seo.ts`. Any other new route needs a rewrite in `vercel.json`, or loading it directly returns a 404.
+
 **Row Level Security**
 All Supabase tables are secured with RLS policies. No data is exposed without auth — each policy is scoped to `auth.uid()` so users can only read/write their own data where appropriate.
 

@@ -1,9 +1,9 @@
-import { Helmet } from 'react-helmet-async'
 import { useEffect, useState, type FormEvent } from 'react'
-import { useTranslation } from 'react-i18next'
+import { useLang } from '../../lib/locale'
 import { usePremiumContent } from '../../content/premium'
 import { fetchMemberOffer, type MemberOfferRow } from '../../lib/premium'
 import { Container, PageHero, ProgrammeCard, SectionHeading } from '../../components/premium/Sections'
+import { NoIndex } from '../../components/premium/Seo'
 
 // Private page shown in person during a consultation, unlocked with a
 // single shared code. Not linked from the site. The code is checked by Supabase (get_member_offer), which only then
@@ -16,8 +16,7 @@ const field =
 export default function Members() {
   const c = usePremiumContent()
   const m = c.members
-  const { i18n } = useTranslation()
-  const ja = (i18n.resolvedLanguage ?? 'en').startsWith('ja')
+  const ja = useLang() === 'ja'
 
   const [code, setCode] = useState('')
   const [offer, setOffer] = useState<MemberOfferRow[] | null>(null)
@@ -66,10 +65,7 @@ export default function Members() {
 
   return (
     <>
-      <Helmet>
-        <title>{offer ? `${m.title} – NOW GLOBAL` : 'NOW GLOBAL'}</title>
-        <meta name="robots" content="noindex, nofollow" />
-      </Helmet>
+      <NoIndex title={offer ? `${m.title} – NOW GLOBAL` : 'NOW GLOBAL'} />
 
       {!offer ? (
         // Locked: a bare code box with no heading or description, so a

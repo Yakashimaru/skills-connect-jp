@@ -1,8 +1,17 @@
 {
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/coaches", "destination": "/about", "permanent": true },
+    { "source": "/consultation", "destination": "/apply", "permanent": true },
+    { "source": "/membership", "destination": "/", "permanent": false },
+    { "source": "/experiences", "destination": "/", "permanent": false }
+  ],
   "rewrites": [
     { "source": "/skills", "destination": "/skills.html" },
     { "source": "/social", "destination": "/social.html" },
     { "source": "/meetups", "destination": "/meetups.html" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/(members|ja/members|discover|chat|events|contact|how-it-works|login|signup|forgot-password|reset-password|dashboard|edit-profile|subscribe)", "destination": "/app.html" },
+    { "source": "/profile/:id", "destination": "/app.html" },
+    { "source": "/auth/callback", "destination": "/app.html" }
   ]
 }

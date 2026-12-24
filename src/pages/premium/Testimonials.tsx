@@ -1,15 +1,14 @@
-import { Helmet } from 'react-helmet-async'
 import { useCallback, useEffect, useState } from 'react'
-import { useTranslation } from 'react-i18next'
+import { useLang } from '../../lib/locale'
 import { usePremiumContent, type PremiumContent } from '../../content/premium'
 import { fetchTestimonials, type Testimonial } from '../../lib/premium'
 import { ClosingCTA, Container, PageHero } from '../../components/premium/Sections'
+import { Seo } from '../../components/premium/Seo'
 
 export default function Testimonials() {
   const c = usePremiumContent()
   const t = c.testimonials
-  const { i18n } = useTranslation()
-  const ja = (i18n.resolvedLanguage ?? 'en').startsWith('ja')
+  const ja = useLang() === 'ja'
 
   // Testimonials come from Supabase so names stay out of the repo.
   // undefined = loading, [] = none published (or Supabase unavailable).
@@ -20,10 +19,7 @@ export default function Testimonials() {
 
   return (
     <>
-      <Helmet>
-        <title>{`${t.title} – NOW GLOBAL`}</title>
-        <meta name="description" content={t.body} />
-      </Helmet>
+      <Seo path="/testimonials" />
 
       <PageHero title={t.title} body={t.body} />
 

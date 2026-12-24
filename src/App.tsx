@@ -1,8 +1,9 @@
-import { BrowserRouter, Routes, Route, Navigate, Outlet, useLocation } from 'react-router-dom'
+import { Routes, Route, Navigate, Outlet, useLocation } from 'react-router-dom'
 import { useEffect, lazy, Suspense } from 'react'
 import Navbar from './components/Navbar'
 import ProtectedRoute from './components/ProtectedRoute'
 import PremiumLayout from './components/premium/PremiumLayout'
+import { stripLang } from './lib/locale'
 
 // Premium membership site
 const PremiumHome  = lazy(() => import('./pages/premium/Home'))
@@ -12,6 +13,7 @@ const About        = lazy(() => import('./pages/premium/About'))
 const Members      = lazy(() => import('./pages/premium/Members'))
 const Testimonials = lazy(() => import('./pages/premium/Testimonials'))
 const Apply        = lazy(() => import('./pages/premium/Apply'))
+const NotFound     = lazy(() => import('./pages/premium/NotFound'))
 
 // Legacy skills marketplace
 const Skills       = lazy(() => import('./pages/Skills'))
@@ -32,6 +34,8 @@ const Subscribe      = lazy(() => import('./pages/Subscribe'))
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
+  // Switching language keeps the reader's place on the page
+  const page = stripLang(pathname)
   useEffect(() => {
     if (!hash) {
       window.scrollTo(0, 0)
@@ -41,7 +45,7 @@ function ScrollToTop() {
         if (el) el.scrollIntoView()
       } catch {}
     }
-  }, [pathname, hash])
+  }, [page, hash])
   return null
 }
 
@@ -56,25 +60,30 @@ function LegacyLayout() {
 
 function App() {
   return (
-    <BrowserRouter>
+    <>
       <ScrollToTop />
       <Suspense fallback={null}>
         <Routes>
-          <Route element={<PremiumLayout />}>
-            <Route path="/" element={<PremiumHome />} />
-            <Route path="/philosophy" element={<Philosophy />} />
-            <Route path="/services" element={<Services />} />
+          {/* English at /services, Japanese at /ja/services.
+              Public pages are prerendered from src/content/seo.ts. Any other
+              new route also needs a rewrite in vercel.json, or loading it
+              directly returns a 404. */}
+          <Route path="ja?" element={<PremiumLayout />}>
+            <Route index element={<PremiumHome />} />
+            <Route path="philosophy" element={<Philosophy />} />
+            <Route path="services" element={<Services />} />
             {/* Membership and Experiences pages are hidden for now; restore the
                 routes and nav links to bring them back */}
-            <Route path="/membership" element={<Navigate to="/" replace />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/coaches" element={<Navigate to="/about" replace />} />
+            <Route path="membership" element={<Navigate to="/" replace />} />
+            <Route path="about" element={<About />} />
+            <Route path="coaches" element={<Navigate to="/about" replace />} />
             {/* Private, code-gated; not linked from the nav */}
-            <Route path="/members" element={<Members />} />
-            <Route path="/testimonials" element={<Testimonials />} />
-            <Route path="/experiences" element={<Navigate to="/" replace />} />
-            <Route path="/apply" element={<Apply />} />
-            <Route path="/consultation" element={<Navigate to="/apply" replace />} />
+            <Route path="members" element={<Members />} />
+            <Route path="testimonials" element={<Testimonials />} />
+            <Route path="experiences" element={<Navigate to="/" replace />} />
+            <Route path="apply" element={<Apply />} />
+            <Route path="consultation" element={<Navigate to="/apply" replace />} />
+            <Route path="*" element={<NotFound />} />
           </Route>
 
           <Route element={<LegacyLayout />}>
@@ -98,7 +107,7 @@ function App() {
           </Route>
         </Routes>
       </Suspense>
-    </BrowserRouter>
+    </>
   )
 }
 
