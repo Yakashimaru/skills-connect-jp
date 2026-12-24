@@ -1,9 +1,19 @@
-import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate, Outlet, useLocation } from 'react-router-dom'
 import { useEffect, lazy, Suspense } from 'react'
 import Navbar from './components/Navbar'
 import ProtectedRoute from './components/ProtectedRoute'
+import PremiumLayout from './components/premium/PremiumLayout'
 
-const Home         = lazy(() => import('./pages/Home'))
+// Premium membership site
+const PremiumHome  = lazy(() => import('./pages/premium/Home'))
+const Philosophy   = lazy(() => import('./pages/premium/Philosophy'))
+const Services     = lazy(() => import('./pages/premium/Services'))
+const About        = lazy(() => import('./pages/premium/About'))
+const Members      = lazy(() => import('./pages/premium/Members'))
+const Testimonials = lazy(() => import('./pages/premium/Testimonials'))
+const Apply        = lazy(() => import('./pages/premium/Apply'))
+
+// Legacy skills marketplace
 const Skills       = lazy(() => import('./pages/Skills'))
 const Social       = lazy(() => import('./pages/Social'))
 const ProfilePage  = lazy(() => import('./pages/ProfilePage'))
@@ -35,15 +45,39 @@ function ScrollToTop() {
   return null
 }
 
+function LegacyLayout() {
+  return (
+    <div className="min-h-screen bg-gray-50">
+      <Navbar />
+      <Outlet />
+    </div>
+  )
+}
+
 function App() {
   return (
     <BrowserRouter>
-      <div className="min-h-screen bg-gray-50">
-        <ScrollToTop />
-        <Navbar />
-        <Suspense fallback={null}>
-          <Routes>
-            <Route path="/" element={<Home />} />
+      <ScrollToTop />
+      <Suspense fallback={null}>
+        <Routes>
+          <Route element={<PremiumLayout />}>
+            <Route path="/" element={<PremiumHome />} />
+            <Route path="/philosophy" element={<Philosophy />} />
+            <Route path="/services" element={<Services />} />
+            {/* Membership and Experiences pages are hidden for now; restore the
+                routes and nav links to bring them back */}
+            <Route path="/membership" element={<Navigate to="/" replace />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/coaches" element={<Navigate to="/about" replace />} />
+            {/* Private, code-gated; not linked from the nav */}
+            <Route path="/members" element={<Members />} />
+            <Route path="/testimonials" element={<Testimonials />} />
+            <Route path="/experiences" element={<Navigate to="/" replace />} />
+            <Route path="/apply" element={<Apply />} />
+            <Route path="/consultation" element={<Navigate to="/apply" replace />} />
+          </Route>
+
+          <Route element={<LegacyLayout />}>
             <Route path="/discover" element={<Navigate to="/skills" replace />} />
             <Route path="/skills" element={<Skills />} />
             <Route path="/social" element={<Social />} />
@@ -61,9 +95,9 @@ function App() {
             <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
             <Route path="/edit-profile" element={<ProtectedRoute><EditProfile /></ProtectedRoute>} />
             <Route path="/subscribe" element={<Subscribe />} />
-          </Routes>
-        </Suspense>
-      </div>
+          </Route>
+        </Routes>
+      </Suspense>
     </BrowserRouter>
   )
 }
