@@ -119,7 +119,7 @@ export default function Apply() {
   return (
     <>
       <Helmet>
-        <title>{`${c.cta.button} – Kaiyui`}</title>
+        <title>{`${c.cta.button} – NOW GLOBAL`}</title>
         <meta name="description" content={c.apply.metaDescription} />
       </Helmet>
 

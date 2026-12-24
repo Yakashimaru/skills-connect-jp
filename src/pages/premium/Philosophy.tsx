@@ -8,7 +8,7 @@ export default function Philosophy() {
   return (
     <>
       <Helmet>
-        <title>{`${c.philosophy.eyebrow} – Kaiyui`}</title>
+        <title>{`${c.philosophy.eyebrow} – NOW GLOBAL`}</title>
         <meta name="description" content={c.philosophy.intro} />
       </Helmet>
 

@@ -21,7 +21,7 @@ export default function About() {
   return (
     <>
       <Helmet>
-        <title>{`${a.title} – Kaiyui`}</title>
+        <title>{`${a.title} – NOW GLOBAL`}</title>
         <meta name="description" content={a.body} />
       </Helmet>
 
@@ -91,7 +91,7 @@ function Profile({
           className="flex h-36 w-36 items-center justify-center rounded-full"
           style={{ background: 'linear-gradient(to bottom, #2A1418, #17090D)' }}
         >
-          <span className="font-display text-5xl text-gold/40">K</span>
+          <span className="font-display text-5xl text-gold/40">N</span>
         </div>
       )}
       <div>

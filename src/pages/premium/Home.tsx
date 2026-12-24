@@ -9,7 +9,7 @@ export default function Home() {
   return (
     <>
       <Helmet>
-        <title>{`Kaiyui – ${c.hero.title}`}</title>
+        <title>{`NOW GLOBAL – ${c.hero.title}`}</title>
         <meta name="description" content={c.hero.metaDescription} />
         <link rel="canonical" href="https://www.kaiyui.com/" />
       </Helmet>
