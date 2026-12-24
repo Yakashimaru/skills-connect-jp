@@ -46,20 +46,22 @@ export default function Testimonials() {
               <p className="mt-10 text-center text-sm italic text-muted">{t.comingSoon}</p>
             </>
           ) : (
-            <div className="grid items-start gap-10 lg:grid-cols-2">
+            // One centred column: each testimonial reads as a pull-quote, so
+            // texts of different lengths never leave gaps
+            <div className="mx-auto max-w-3xl divide-y divide-gold/30">
               {items.map(item => {
                 const role = ja ? item.role_ja : item.role_en
                 return (
-                  <figure key={item.id} className="flex h-full flex-col border border-line bg-paper p-10 md:p-12">
-                    <span aria-hidden="true" className="font-display text-7xl leading-none text-gold/50">“</span>
-                    <blockquote className="mt-2 flex-1 space-y-4 leading-relaxed text-ink/85">
+                  <figure key={item.id} className="py-16 first:pt-0 last:pb-0 md:text-center">
+                    <span aria-hidden="true" className="block font-display text-6xl leading-[0.6] text-gold">“</span>
+                    <blockquote className="mt-6 space-y-5 font-display text-lg leading-relaxed text-ink/90 md:text-2xl">
                       {(ja ? item.quote_ja : item.quote_en).split(/\n\s*\n/).map((para, i) => (
                         <p key={i}>{para}</p>
                       ))}
                     </blockquote>
-                    <figcaption className="mt-8 border-t border-line pt-6">
-                      <p className="font-display text-2xl text-ink">{ja ? item.name_ja : item.name_en}</p>
-                      {role && <p className="mt-1 text-xs font-semibold uppercase tracking-[0.15em] text-maroon">{role}</p>}
+                    <figcaption className="mt-8">
+                      <p className="text-sm font-semibold uppercase tracking-[0.2em] text-ink">{ja ? item.name_ja : item.name_en}</p>
+                      {role && <p className="mt-1 text-xs uppercase tracking-[0.15em] text-maroon">{role}</p>}
                     </figcaption>
                   </figure>
                 )
