@@ -21,7 +21,7 @@ export default function Testimonials() {
   return (
     <>
       <Helmet>
-        <title>{`${t.title} – Kaiyui`}</title>
+        <title>{`${t.title} – NOW GLOBAL`}</title>
         <meta name="description" content={t.body} />
       </Helmet>
 

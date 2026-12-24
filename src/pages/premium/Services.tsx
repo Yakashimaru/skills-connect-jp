@@ -8,7 +8,7 @@ export default function Services() {
   return (
     <>
       <Helmet>
-        <title>{`${c.nav.services} – Kaiyui`}</title>
+        <title>{`${c.nav.services} – NOW GLOBAL`}</title>
         <meta name="description" content={c.pillarsIntro.metaDescription} />
       </Helmet>
 

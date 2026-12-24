@@ -8,7 +8,7 @@ export default function Membership() {
   return (
     <>
       <Helmet>
-        <title>{`${c.nav.membership} – Kaiyui`}</title>
+        <title>{`${c.nav.membership} – NOW GLOBAL`}</title>
         <meta name="description" content={c.membershipIntro.metaDescription} />
       </Helmet>
 

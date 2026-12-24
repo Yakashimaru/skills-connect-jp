@@ -54,8 +54,8 @@ export default function SiteHeader() {
       }`}
     >
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-10">
-        <Link to="/" className="font-display text-3xl tracking-[0.12em]">
-          KAIYUI
+        <Link to="/" aria-label="NOW GLOBAL">
+          <img src="/logo-now-global.png" alt="NOW GLOBAL" width={600} height={276} className="h-12 w-auto" />
         </Link>
 
         <nav className="hidden items-center gap-9 lg:flex">

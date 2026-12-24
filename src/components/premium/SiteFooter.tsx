@@ -15,7 +15,7 @@ export default function SiteFooter() {
     <footer className="bg-ink font-body text-ivory/70">
       <div className="mx-auto grid max-w-7xl gap-12 px-6 py-20 md:grid-cols-[2fr_1fr] lg:px-10">
         <div>
-          <p className="font-display text-3xl tracking-[0.12em] text-ivory">KAIYUI</p>
+          <img src="/logo-now-global.png" alt="NOW GLOBAL" width={600} height={276} className="h-16 w-auto" />
           <p className="mt-4 max-w-xs font-display text-xl italic text-ivory/60">{c.footer.tagline}</p>
         </div>
         <div>
@@ -33,7 +33,7 @@ export default function SiteFooter() {
       </div>
       <div className="border-t border-white/10">
         <p className="mx-auto max-w-7xl px-6 py-6 text-xs tracking-wide text-ivory/40 lg:px-10">
-          © {new Date().getFullYear()} Kaiyui. {c.footer.rights}
+          © {new Date().getFullYear()} NOW GLOBAL. {c.footer.rights}
         </p>
       </div>
     </footer>

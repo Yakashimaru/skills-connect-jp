@@ -264,9 +264,9 @@ const en = {
 
   about: {
     title: 'About',
-    heroTitle: 'About Kaiyui',
+    heroTitle: 'About NOW GLOBAL',
     body:
-      'Kaiyui was founded to give ambitious individuals a gateway to a bigger world, through English, mentorship and international connections.',
+      'NOW GLOBAL was founded to give ambitious individuals a gateway to a bigger world, through English, mentorship and international connections.',
     defaultTitle: 'Founder & Representative · Consultant',
     placeholderName: 'Profile coming soon',
     comingSoon: 'Our founder’s full profile will be introduced shortly.',
@@ -627,9 +627,9 @@ const ja: PremiumContent = {
 
   about: {
     title: '私たちについて',
-    heroTitle: 'Kaiyuiについて',
+    heroTitle: 'NOW GLOBALについて',
     body:
-      'Kaiyuiは、英語、メンターシップ、そして国際的なつながりを通じて、志ある方に、より大きな世界への扉を開くために生まれました。',
+      'NOW GLOBALは、英語、メンターシップ、そして国際的なつながりを通じて、志ある方に、より大きな世界への扉を開くために生まれました。',
     defaultTitle: '創業者・代表／コンサルタント',
     placeholderName: 'プロフィール準備中',
     comingSoon: '代表の詳しいプロフィールは近日公開予定です。',

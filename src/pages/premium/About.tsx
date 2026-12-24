@@ -21,7 +21,7 @@ export default function About() {
   return (
     <>
       <Helmet>
-        <title>{`${a.title} – Kaiyui`}</title>
+        <title>{`${a.title} – NOW GLOBAL`}</title>
         <meta name="description" content={a.body} />
       </Helmet>
 
@@ -41,7 +41,7 @@ export default function About() {
                     <Profile
                       key={p.id}
                       name={ja ? p.name_ja : p.name_en}
-                      title={(ja ? p.title_ja : p.title_en) || a.defaultTitle}
+                      title={ja ? p.title_ja : p.title_en}
                       summary={ja ? p.summary_ja : p.summary_en}
                       bio={ja ? p.bio_ja : p.bio_en}
                       photo={p.photo_url}
@@ -75,21 +75,28 @@ function Profile({
   photo?: string | null
   muted?: boolean
 }) {
+  // Fall back to the monogram if the photo is missing or fails to load
+  const [broken, setBroken] = useState(false)
   return (
     <article className="grid gap-8 py-12 sm:grid-cols-[9rem_1fr] sm:gap-10 md:py-14">
-      {photo ? (
-        <img src={photo} alt={name} className="h-36 w-36 rounded-full border border-gold/40 object-cover" />
+      {photo && !broken ? (
+        <img
+          src={photo}
+          alt={name}
+          onError={() => setBroken(true)}
+          className="h-36 w-36 rounded-full border border-gold/40 object-cover object-[center_30%]"
+        />
       ) : (
         <div
           className="flex h-36 w-36 items-center justify-center rounded-full"
           style={{ background: 'linear-gradient(to bottom, #2A1418, #17090D)' }}
         >
-          <span className="font-display text-5xl text-gold/40">K</span>
+          <span className="font-display text-5xl text-gold/40">N</span>
         </div>
       )}
       <div>
         <h2 className="font-display text-4xl text-ink">{name}</h2>
-        <p className="mt-2 text-xs font-semibold uppercase tracking-[0.15em] text-maroon">{title}</p>
+        {title && <p className="mt-2 text-xs font-semibold uppercase tracking-[0.15em] text-maroon">{title}</p>}
         {summary && <p className="mt-5 font-display text-2xl leading-snug text-ink/90">{summary}</p>}
         {bio && (
           <div className={`mt-5 space-y-4 leading-relaxed ${muted ? 'text-sm italic text-muted' : 'text-ink/75'}`}>

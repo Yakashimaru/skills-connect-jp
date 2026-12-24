@@ -67,7 +67,7 @@ export default function Members() {
   return (
     <>
       <Helmet>
-        <title>{offer ? `${m.title} – Kaiyui` : 'Kaiyui'}</title>
+        <title>{offer ? `${m.title} – NOW GLOBAL` : 'NOW GLOBAL'}</title>
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
 
