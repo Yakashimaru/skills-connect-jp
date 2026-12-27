@@ -11,7 +11,7 @@ export default function Home() {
       <Helmet>
         <title>{`NOW GLOBAL – ${c.hero.title}`}</title>
         <meta name="description" content={c.hero.metaDescription} />
-        <link rel="canonical" href="https://www.kaiyui.com/" />
+        <link rel="canonical" href="https://www.nowglobal.jp/" />
       </Helmet>
 
       {/* Hero */}
