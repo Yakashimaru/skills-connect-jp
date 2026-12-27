@@ -12,7 +12,7 @@ export type LegalDoc = { title: string; intro?: string; sections: LegalSection[]
 export type NoticeRow = [label: string, value: string]
 
 type LegalContent = {
-  footer: { terms: string; privacy: string; notice: string; contact: string }
+  footer: { terms: string; privacy: string; notice: string }
   updated: string
   terms: LegalDoc
   privacy: LegalDoc
@@ -29,7 +29,6 @@ const en: LegalContent = {
     terms: 'Terms',
     privacy: 'Privacy',
     notice: 'Legal notice',
-    contact: 'Contact',
   },
   updated: 'Last updated',
 
@@ -158,7 +157,6 @@ const ja: LegalContent = {
     terms: '利用規約',
     privacy: 'プライバシーポリシー',
     notice: '特定商取引法に基づく表記',
-    contact: 'お問い合わせ',
   },
   updated: '最終更新日',
 
