@@ -131,7 +131,7 @@ export function ProgrammeCard({
   action,
 }: {
   programme: Programme
-  price?: string
+  price?: ReactNode
   action?: ReactNode
 }) {
   const c = usePremiumContent()
@@ -150,7 +150,7 @@ export function ProgrammeCard({
       <p className="eyebrow">{programme.tier}</p>
       <h3 className="mt-4 font-display text-3xl">{programme.duration}</h3>
       <p className={`mt-3 text-sm ${featured ? 'text-ivory/60' : 'text-muted'}`}>{programme.sessions}</p>
-      {price && <p className={`mt-6 font-display text-2xl ${featured ? 'text-gold-light' : 'text-maroon'}`}>{price}</p>}
+      {price && <div className={`mt-6 ${featured ? 'text-gold-light' : 'text-maroon'}`}>{price}</div>}
       <div className={`my-8 h-px ${featured ? 'bg-white/15' : 'bg-line'}`} />
       <ul className="flex-1 space-y-4 text-sm">
         {programme.features.map(f => (

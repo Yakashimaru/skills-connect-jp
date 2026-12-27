@@ -100,11 +100,10 @@ const en = {
       summary:
         'Invitations to leading global investment conferences and international networking events, connecting you with industry professionals across borders to broaden your perspectives and expand your business network.',
       points: [
-        'Leading global investment conferences and major industry events',
-        'International networking opportunities',
-        'Connections with international professionals across family offices, private banking, tax advisory and more',
-        'Exclusive access to the members’ community',
-        'Private introductions to potential overseas buyers and strategic partners for business succession',
+        'Invitations to leading investment conferences and international networking events',
+        'Opportunities to connect with industry experts across family offices, private banking and tax advisory',
+        'Introductions to potential overseas buyers and strategic partners for business succession',
+        'Exclusive access to our private members’ community',
       ],
     },
   ] as Pillar[],
@@ -202,8 +201,7 @@ const en = {
       sessions: '48 private sessions',
       features: [
         'Everything in the 6-month plan',
-        'Invitations to leading global investment conferences and major industry events',
-        'Opportunities to connect with international professionals across family offices, private equity, venture capital, private banking, investment management and tax advisory',
+        'Invitations to leading global investment conferences and opportunities to connect with international professionals',
         'Exclusive access to the members’ community',
       ],
     },
@@ -216,8 +214,7 @@ const en = {
       'International trips, conferences, flights and accommodation are arranged separately and confirmed with you before enrolment.',
     rows: [
       ['Initial consultation', '¥10,000'],
-      ['Additional coaching', '¥30,000 / hour'],
-      ['Private intensive coaching', 'Custom quotation'],
+      ['Additional coaching', '¥15,000 / hour'],
       ['International trips', 'Separate packages'],
       ['Business conferences', 'Separate fees'],
     ] as [string, string][],
@@ -263,6 +260,8 @@ const en = {
     previous: 'Previous testimonial',
     next: 'Next testimonial',
     goTo: 'Show testimonial',
+    founderEyebrow: 'Meet the founder',
+    founderLink: 'Read more',
   },
 
   about: {
@@ -474,11 +473,10 @@ const ja: PremiumContent = {
       summary:
         '世界有数の投資カンファレンスや国際的なネットワーキングイベントへご招待。国境を越えて業界のプロフェッショナルとつながり、視野を広げ、ビジネスネットワークを拡大できます。',
       points: [
-        '世界有数の投資カンファレンス・主要業界イベント',
-        '国際的なネットワーキングの機会',
-        'ファミリーオフィス、プライベートバンキング、税務アドバイザリーなど、海外のプロフェッショナルとのつながり',
-        'メンバー限定コミュニティへのアクセス',
-        '事業承継に向けた、海外の買い手候補・戦略的パートナーとの個別のご紹介',
+        '有力な投資カンファレンスや国際的なネットワーキングイベントへのご招待',
+        'ファミリーオフィス、プライベートバンキング、税務アドバイザリーの専門家とつながる機会',
+        '事業承継に向けた、海外の買い手候補・戦略的パートナーのご紹介',
+        'メンバー限定のプライベートコミュニティへのアクセス',
       ],
     },
   ],
@@ -572,8 +570,7 @@ const ja: PremiumContent = {
       sessions: 'プライベートセッション48回',
       features: [
         '6ヶ月プランのすべての内容',
-        '世界有数の投資カンファレンス・主要業界イベントへのご招待',
-        'ファミリーオフィス、プライベートエクイティ、ベンチャーキャピタル、プライベートバンキング、資産運用、税務アドバイザリーなど、海外のプロフェッショナルとつながる機会',
+        '世界有数の投資カンファレンスへのご招待と、海外のプロフェッショナルとつながる機会',
         'メンバー限定コミュニティへのアクセス',
       ],
     },
@@ -585,8 +582,7 @@ const ja: PremiumContent = {
     note: '海外トリップ、カンファレンス、航空券、宿泊は別途手配となり、ご入会前に内容をご確認いただきます。',
     rows: [
       ['初回カウンセリング', '¥10,000'],
-      ['追加コーチング', '1時間 ¥30,000'],
-      ['プライベート集中コーチング', '個別お見積もり'],
+      ['追加コーチング', '1時間 ¥15,000'],
       ['海外トリップ', '別途パッケージ'],
       ['ビジネスカンファレンス', '別途料金'],
     ],
@@ -629,6 +625,8 @@ const ja: PremiumContent = {
     previous: '前のお客様の声',
     next: '次のお客様の声',
     goTo: 'お客様の声を表示',
+    founderEyebrow: '創業者について',
+    founderLink: '詳しく見る',
   },
 
   about: {
