@@ -1,6 +1,5 @@
 import { Helmet } from 'react-helmet-async'
 import { useCallback, useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { usePremiumContent, type PremiumContent } from '../../content/premium'
 import { fetchSiteProfiles, fetchTestimonials, type SiteProfile, type Testimonial } from '../../lib/premium'
@@ -32,7 +31,7 @@ export default function Testimonials() {
         <meta name="description" content={t.body} />
       </Helmet>
 
-      <PageHero title={t.title} body={t.body} />
+      <PageHero title={t.title} />
 
       <section className="bg-ivory py-28">
         <Container>
@@ -64,7 +63,7 @@ export default function Testimonials() {
   )
 }
 
-// Short intro to the founder: photo, name and the first bio paragraph
+// Text-only founder profile under the quotes: name and full bio
 function FounderCard({
   profile,
   ja,
@@ -74,30 +73,15 @@ function FounderCard({
   ja: boolean
   labels: PremiumContent['testimonials']
 }) {
-  const [broken, setBroken] = useState(false)
-  const name = ja ? profile.name_ja : profile.name_en
-  const intro = ((ja ? profile.summary_ja : profile.summary_en) || (ja ? profile.bio_ja : profile.bio_en))
-    .split(/\n\s*\n/)[0]
+  const bio = (ja ? profile.bio_ja : profile.bio_en).split(/\n\s*\n/)
   return (
-    <aside className="mx-auto mt-24 grid max-w-4xl items-center gap-8 border-t border-line pt-16 sm:grid-cols-[8rem_1fr] sm:gap-10">
-      {profile.photo_url && !broken ? (
-        <img
-          src={profile.photo_url}
-          alt={name}
-          loading="lazy"
-          onError={() => setBroken(true)}
-          className="h-32 w-32 rounded-full border border-gold/40 object-cover object-[center_30%]"
-        />
-      ) : (
-        <div className="h-32 w-32 rounded-full" style={{ background: 'linear-gradient(to bottom, #2A1418, #17090D)' }} />
-      )}
-      <div>
-        <p className="eyebrow">{labels.founderEyebrow}</p>
-        <h2 className="mt-3 font-display text-3xl text-ink">{name}</h2>
-        <p className="mt-4 leading-relaxed text-ink/75">{intro}</p>
-        <Link to="/about" className="mt-5 inline-block text-xs font-semibold uppercase tracking-[0.2em] text-maroon hover:text-gold">
-          {labels.founderLink} →
-        </Link>
+    <aside className="mx-auto mt-24 max-w-3xl border-t border-line pt-16 text-center">
+      <p className="eyebrow">{labels.founderEyebrow}</p>
+      <h2 className="mt-3 font-display text-3xl text-ink">{ja ? profile.name_ja : profile.name_en}</h2>
+      <div className="mt-6 space-y-4 leading-relaxed text-ink/75">
+        {bio.map((para, i) => (
+          <p key={i}>{para}</p>
+        ))}
       </div>
     </aside>
   )

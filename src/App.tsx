@@ -8,7 +8,6 @@ import PremiumLayout from './components/premium/PremiumLayout'
 const PremiumHome  = lazy(() => import('./pages/premium/Home'))
 const Philosophy   = lazy(() => import('./pages/premium/Philosophy'))
 const Services     = lazy(() => import('./pages/premium/Services'))
-const About        = lazy(() => import('./pages/premium/About'))
 const Members      = lazy(() => import('./pages/premium/Members'))
 const Testimonials = lazy(() => import('./pages/premium/Testimonials'))
 const Apply        = lazy(() => import('./pages/premium/Apply'))
@@ -68,8 +67,8 @@ function App() {
             {/* Membership and Experiences pages are hidden for now; restore the
                 routes and nav links to bring them back */}
             <Route path="/membership" element={<Navigate to="/" replace />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/coaches" element={<Navigate to="/about" replace />} />
+            <Route path="/about" element={<Navigate to="/" replace />} />
+            <Route path="/coaches" element={<Navigate to="/" replace />} />
             {/* Private, code-gated; not linked from the nav */}
             <Route path="/members" element={<Members />} />
             <Route path="/testimonials" element={<Testimonials />} />

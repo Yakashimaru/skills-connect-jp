@@ -1,57 +1,52 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://www.kaiyui.com/</loc>
+    <loc>https://www.nowglobal.jp/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.kaiyui.com/services</loc>
+    <loc>https://www.nowglobal.jp/services</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.kaiyui.com/philosophy</loc>
+    <loc>https://www.nowglobal.jp/philosophy</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.kaiyui.com/about</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.kaiyui.com/testimonials</loc>
+    <loc>https://www.nowglobal.jp/testimonials</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.kaiyui.com/apply</loc>
+    <loc>https://www.nowglobal.jp/apply</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.kaiyui.com/skills</loc>
+    <loc>https://www.nowglobal.jp/skills</loc>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.kaiyui.com/social</loc>
+    <loc>https://www.nowglobal.jp/social</loc>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.kaiyui.com/meetups</loc>
+    <loc>https://www.nowglobal.jp/meetups</loc>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.kaiyui.com/how-it-works</loc>
+    <loc>https://www.nowglobal.jp/how-it-works</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.kaiyui.com/contact</loc>
+    <loc>https://www.nowglobal.jp/contact</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
