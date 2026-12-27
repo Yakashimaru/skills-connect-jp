@@ -25,7 +25,6 @@ const en = {
     philosophy: 'Philosophy',
     services: 'Services',
     membership: 'Membership',
-    about: 'About',
     testimonials: 'Testimonials',
     experiences: 'Experiences',
     apply: 'Apply',
@@ -261,18 +260,8 @@ const en = {
     next: 'Next testimonial',
     goTo: 'Show testimonial',
     founderEyebrow: 'Meet the founder',
-    founderLink: 'Read more',
   },
 
-  about: {
-    title: 'About',
-    heroTitle: 'About NOW GLOBAL',
-    body:
-      'NOW GLOBAL was founded to give ambitious individuals a gateway to a bigger world, through English, mentorship and international connections.',
-    defaultTitle: 'Founder & Representative · Consultant',
-    placeholderName: 'Profile coming soon',
-    comingSoon: 'Our founder’s full profile will be introduced shortly.',
-  },
 
   members: {
     eyebrow: 'Private access',
@@ -401,7 +390,6 @@ const ja: PremiumContent = {
     philosophy: '理念',
     services: 'サービス',
     membership: 'メンバーシップ',
-    about: '私たちについて',
     testimonials: 'お客様の声',
     experiences: '体験',
     apply: 'お申し込み',
@@ -626,18 +614,8 @@ const ja: PremiumContent = {
     next: '次のお客様の声',
     goTo: 'お客様の声を表示',
     founderEyebrow: '創業者について',
-    founderLink: '詳しく見る',
   },
 
-  about: {
-    title: '私たちについて',
-    heroTitle: 'NOW GLOBALについて',
-    body:
-      'NOW GLOBALは、英語、メンターシップ、そして国際的なつながりを通じて、志ある方に、より大きな世界への扉を開くために生まれました。',
-    defaultTitle: '創業者・代表／コンサルタント',
-    placeholderName: 'プロフィール準備中',
-    comingSoon: '代表の詳しいプロフィールは近日公開予定です。',
-  },
 
   members: {
     eyebrow: '限定公開',
