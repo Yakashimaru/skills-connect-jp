@@ -113,7 +113,7 @@ export default function Members() {
                     <ProgrammeCard
                       key={p.id}
                       programme={p}
-                      price={row ? (ja ? row.price_ja : row.price_en) : undefined}
+                      price={row ? <Price row={row} ja={ja} dark={featured} /> : undefined}
                       action={
                         row?.payment_link ? (
                           <a href={payUrl(row.payment_link)} className={`mt-10 ${featured ? 'btn-gold' : 'btn-outline text-ink'}`}>
@@ -127,6 +127,11 @@ export default function Members() {
                   )
                 })}
               </div>
+              {offer
+                .filter(o => o.programme_id === 'private')
+                .map(o => (
+                  <PrivateTier key={o.programme_id} row={o} ja={ja} payHref={o.payment_link ? payUrl(o.payment_link) : null} payLabel={m.pay} payLater={m.payLater} />
+                ))}
               <p className="mt-12 text-center text-xs uppercase tracking-[0.2em] text-muted">{m.secure}</p>
             </Container>
           </section>
@@ -153,5 +158,65 @@ export default function Members() {
         </>
       )}
     </>
+  )
+}
+
+// Crossed-out original price, the discounted price, then a small note
+function Price({ row, ja, dark }: { row: MemberOfferRow; ja: boolean; dark?: boolean }) {
+  const note = ja ? row.note_ja : row.note_en
+  return (
+    <>
+      {row.original_price && (
+        <p className={`text-sm line-through ${dark ? 'text-ivory/45' : 'text-muted'}`}>{row.original_price}</p>
+      )}
+      <p className="font-display text-3xl">{ja ? row.price_ja : row.price_en}</p>
+      {note && <p className={`mt-2 text-sm ${dark ? 'text-ivory/60' : 'text-muted'}`}>{note}</p>}
+    </>
+  )
+}
+
+// Invitation-only tier: all of its copy comes from the database row
+function PrivateTier({
+  row,
+  ja,
+  payHref,
+  payLabel,
+  payLater,
+}: {
+  row: MemberOfferRow
+  ja: boolean
+  payHref: string | null
+  payLabel: string
+  payLater: string
+}) {
+  const features = ja ? row.features_ja : row.features_en
+  return (
+    <article className="relative mt-16 bg-maroon-deep p-10 text-ivory md:p-14">
+      <div className="pointer-events-none absolute inset-2 border border-gold/30 md:inset-3" />
+      <div className="relative grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
+        <div>
+          <p className="eyebrow text-gold-light">{ja ? row.label_ja : row.label_en}</p>
+          <h3 className="mt-4 font-display text-3xl md:text-4xl">{ja ? row.name_ja : row.name_en}</h3>
+          <div className="mt-6 text-gold-light">
+            <Price row={row} ja={ja} dark />
+          </div>
+        </div>
+        <div className="flex flex-col">
+          <ul className="flex-1 space-y-4 text-sm">
+            {features.map(f => (
+              <li key={f} className="flex gap-3">
+                <span className="mt-[0.55rem] h-px w-4 shrink-0 bg-gold" />
+                <span className="text-ivory/85">{f}</span>
+              </li>
+            ))}
+          </ul>
+          {payHref ? (
+            <a href={payHref} className="btn-gold mt-10 self-start">{payLabel}</a>
+          ) : (
+            <p className="mt-10 text-sm italic text-ivory/60">{payLater}</p>
+          )}
+        </div>
+      </div>
+    </article>
   )
 }

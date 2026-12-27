@@ -1,8 +1,9 @@
 import { Helmet } from 'react-helmet-async'
 import { useCallback, useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { usePremiumContent, type PremiumContent } from '../../content/premium'
-import { fetchTestimonials, type Testimonial } from '../../lib/premium'
+import { fetchSiteProfiles, fetchTestimonials, type SiteProfile, type Testimonial } from '../../lib/premium'
 import { ClosingCTA, Container, PageHero } from '../../components/premium/Sections'
 
 export default function Testimonials() {
@@ -16,6 +17,12 @@ export default function Testimonials() {
   const [items, setItems] = useState<Testimonial[] | undefined>()
   useEffect(() => {
     fetchTestimonials().then(setItems, () => setItems([]))
+  }, [])
+
+  // Founder card under the quotes, also from Supabase (first profile)
+  const [founder, setFounder] = useState<SiteProfile | null>(null)
+  useEffect(() => {
+    fetchSiteProfiles().then(p => setFounder(p[0] ?? null), () => {})
   }, [])
 
   return (
@@ -48,11 +55,51 @@ export default function Testimonials() {
           ) : (
             <Carousel items={items} ja={ja} labels={t} />
           )}
+          {founder && <FounderCard profile={founder} ja={ja} labels={t} />}
         </Container>
       </section>
 
       <ClosingCTA />
     </>
+  )
+}
+
+// Short intro to the founder: photo, name and the first bio paragraph
+function FounderCard({
+  profile,
+  ja,
+  labels,
+}: {
+  profile: SiteProfile
+  ja: boolean
+  labels: PremiumContent['testimonials']
+}) {
+  const [broken, setBroken] = useState(false)
+  const name = ja ? profile.name_ja : profile.name_en
+  const intro = ((ja ? profile.summary_ja : profile.summary_en) || (ja ? profile.bio_ja : profile.bio_en))
+    .split(/\n\s*\n/)[0]
+  return (
+    <aside className="mx-auto mt-24 grid max-w-4xl items-center gap-8 border-t border-line pt-16 sm:grid-cols-[8rem_1fr] sm:gap-10">
+      {profile.photo_url && !broken ? (
+        <img
+          src={profile.photo_url}
+          alt={name}
+          loading="lazy"
+          onError={() => setBroken(true)}
+          className="h-32 w-32 rounded-full border border-gold/40 object-cover object-[center_30%]"
+        />
+      ) : (
+        <div className="h-32 w-32 rounded-full" style={{ background: 'linear-gradient(to bottom, #2A1418, #17090D)' }} />
+      )}
+      <div>
+        <p className="eyebrow">{labels.founderEyebrow}</p>
+        <h2 className="mt-3 font-display text-3xl text-ink">{name}</h2>
+        <p className="mt-4 leading-relaxed text-ink/75">{intro}</p>
+        <Link to="/about" className="mt-5 inline-block text-xs font-semibold uppercase tracking-[0.2em] text-maroon hover:text-gold">
+          {labels.founderLink} →
+        </Link>
+      </div>
+    </aside>
   )
 }
 
