@@ -12,6 +12,7 @@ const About        = lazy(() => import('./pages/premium/About'))
 const Members      = lazy(() => import('./pages/premium/Members'))
 const Testimonials = lazy(() => import('./pages/premium/Testimonials'))
 const Apply        = lazy(() => import('./pages/premium/Apply'))
+const Legal        = lazy(() => import('./pages/premium/Legal'))
 
 // Legacy skills marketplace
 const Skills       = lazy(() => import('./pages/Skills'))
@@ -75,6 +76,9 @@ function App() {
             <Route path="/experiences" element={<Navigate to="/" replace />} />
             <Route path="/apply" element={<Apply />} />
             <Route path="/consultation" element={<Navigate to="/apply" replace />} />
+            <Route path="/terms" element={<Legal doc="terms" />} />
+            <Route path="/privacy" element={<Legal doc="privacy" />} />
+            <Route path="/legal" element={<Legal doc="notice" />} />
           </Route>
 
           <Route element={<LegacyLayout />}>
