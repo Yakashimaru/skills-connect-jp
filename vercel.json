@@ -1,8 +1,15 @@
 {
+  "redirects": [
+    {
+      "source": "/:page(discover|skills|social|chat|meetups|events|contact|how-it-works|login|signup|forgot-password|reset-password|dashboard|edit-profile|subscribe)",
+      "destination": "/",
+      "permanent": true
+    },
+    { "source": "/:page(skills|social|meetups)\\.html", "destination": "/", "permanent": true },
+    { "source": "/profile/:id*", "destination": "/", "permanent": true },
+    { "source": "/auth/:path*", "destination": "/", "permanent": true }
+  ],
   "rewrites": [
-    { "source": "/skills", "destination": "/skills.html" },
-    { "source": "/social", "destination": "/social.html" },
-    { "source": "/meetups", "destination": "/meetups.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

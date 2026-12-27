@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { usePremiumContent } from '../../content/premium'
-import { CONTACT_EMAIL, useLegalContent } from '../../content/legal'
+import { useLegalContent } from '../../content/legal'
 import { StorageImage } from './Sections'
 
 export default function SiteFooter() {
@@ -31,12 +31,6 @@ export default function SiteFooter() {
             fallback={<p className="font-display text-3xl tracking-[0.12em] text-ivory">NOW GLOBAL</p>}
           />
           <p className="mt-4 max-w-xs font-display text-xl italic text-ivory/60">{c.footer.tagline}</p>
-          <p className="mt-8 text-sm">
-            <span className="text-ivory/50">{l.footer.contact}: </span>
-            <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-gold-light">
-              {CONTACT_EMAIL}
-            </a>
-          </p>
         </div>
         <div>
           <p className="eyebrow mb-5">{c.footer.explore}</p>
