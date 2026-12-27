@@ -101,7 +101,7 @@ export default function Members() {
         </section>
       ) : (
         <>
-          <PageHero eyebrow={m.eyebrow} title={m.title} body={c.membershipIntro.heroBody} />
+          <PageHero eyebrow={m.eyebrow} title={m.title} />
 
           <section className="bg-ivory py-28">
             <Container>
