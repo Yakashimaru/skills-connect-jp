@@ -1,12 +1,9 @@
 import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
-import { HelmetProvider } from 'react-helmet-async'
 import './index.css'
-import './i18n'
 import App from './App.tsx'
-import { AuthProvider } from './context/AuthContext'
-import { localePath } from './lib/locale'
+import { localePath, LANG_KEY } from './lib/locale'
 
 const { pathname, search, hash } = window.location
 const params = new URLSearchParams(search)
@@ -16,7 +13,7 @@ const params = new URLSearchParams(search)
 // to after payment. Any other URL is shown in the language it names.
 function prefersJapanese() {
   try {
-    return !!localStorage.getItem('i18nextLng')?.startsWith('ja')
+    return !!localStorage.getItem(LANG_KEY)?.startsWith('ja')
   } catch {
     return false
   }
@@ -28,13 +25,9 @@ if ((pathname === '/' || (pathname === '/apply' && params.has('paid'))) && prefe
 const root = document.getElementById('root')!
 const app = (
   <StrictMode>
-    <HelmetProvider>
-      <AuthProvider>
-        <BrowserRouter>
-          <App />
-        </BrowserRouter>
-      </AuthProvider>
-    </HelmetProvider>
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
   </StrictMode>
 )
 

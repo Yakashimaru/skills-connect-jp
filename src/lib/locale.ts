@@ -5,6 +5,10 @@ import { useLocation } from 'react-router-dom'
 
 export type Lang = 'en' | 'ja'
 
+/** Where the last-used language is saved. i18next's default key, which the
+ *  legacy pages read. */
+export const LANG_KEY = 'i18nextLng'
+
 export function langFromPath(pathname: string): Lang {
   return /^\/ja(\/|$)/.test(pathname) ? 'ja' : 'en'
 }

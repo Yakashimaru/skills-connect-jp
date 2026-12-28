@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useState, type ImgHTMLAttributes, type ReactNode } from 'react'
 import { useLocalePath } from '../../lib/locale'
-import { siteImage } from '../../lib/premium'
+import { siteImage } from '../../lib/siteImage'
 import { usePremiumContent, type Pillar, type Programme } from '../../content/premium'
 
 export function SectionHeading({

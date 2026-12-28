@@ -1,7 +1,5 @@
-import { Routes, Route, Navigate, Outlet, useLocation } from 'react-router-dom'
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { useEffect, lazy, Suspense } from 'react'
-import Navbar from './components/Navbar'
-import ProtectedRoute from './components/ProtectedRoute'
 import PremiumLayout from './components/premium/PremiumLayout'
 import { stripLang } from './lib/locale'
 
@@ -16,6 +14,8 @@ const NotFound     = lazy(() => import('./pages/premium/NotFound'))
 const Legal        = lazy(() => import('./pages/premium/Legal'))
 
 // Legacy skills marketplace
+const LegacyLayout = lazy(() => import('./components/LegacyLayout'))
+const ProtectedRoute = lazy(() => import('./components/ProtectedRoute'))
 const Skills       = lazy(() => import('./pages/Skills'))
 const Social       = lazy(() => import('./pages/Social'))
 const ProfilePage  = lazy(() => import('./pages/ProfilePage'))
@@ -47,15 +47,6 @@ function ScrollToTop() {
     }
   }, [page, hash])
   return null
-}
-
-function LegacyLayout() {
-  return (
-    <div className="min-h-screen bg-gray-50">
-      <Navbar />
-      <Outlet />
-    </div>
-  )
 }
 
 function App() {
