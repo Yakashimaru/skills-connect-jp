@@ -12,7 +12,7 @@ const DIST = path.resolve('dist')
 const SSR = path.resolve('node_modules/.prerender')
 
 await build({ logLevel: 'warn', build: { ssr: 'src/entry-server.tsx', outDir: SSR, emptyOutDir: true, copyPublicDir: false } })
-const { render, SEO_PAGES, SITE_URL, langFromPath, localePath } = await import(
+const { render, loadPageData, PAGE_DATA_ID, SEO_PAGES, SITE_URL, langFromPath, localePath } = await import(
   new URL('../node_modules/.prerender/entry-server.js', import.meta.url).href
 )
 
@@ -20,6 +20,10 @@ const template = await readFile(path.join(DIST, 'index.html'), 'utf8')
 const TITLE = /<title>[^<]*<\/title>/
 const ROOT = '<div id="root"></div>'
 if (!TITLE.test(template) || !template.includes(ROOT)) throw new Error('index.html is missing its <title> or root element')
+
+// Testimonials live in Supabase; a copy goes into their page's HTML
+const data = await loadPageData()
+const dataScript = data ? `<script type="application/json" id="${PAGE_DATA_ID}">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>` : ''
 
 async function page(url, file) {
   const html = await render(url)
@@ -32,7 +36,7 @@ async function page(url, file) {
   const out = template
     .replace('<html lang="en">', `<html lang="${langFromPath(url)}">`)
     .replace(TITLE, () => head.replace(/<(title|meta|link)/g, '\n    <$1 data-prerendered=""').trim())
-    .replace(ROOT, () => `<div id="root" data-prerendered="${url}">${body}</div>`)
+    .replace(ROOT, () => `<div id="root" data-prerendered="${url}">${body}</div>${url.endsWith('/testimonials') ? dataScript : ''}`)
   const target = path.join(DIST, file)
   await mkdir(path.dirname(target), { recursive: true })
   await writeFile(target, out)
@@ -61,6 +65,6 @@ await writeFile(
 )
 
 await rm(SSR, { recursive: true, force: true })
-console.log(`Prerendered ${urls.length} pages, 404.html, app.html and sitemap.xml`)
+console.log(`Prerendered ${urls.length} pages, 404.html, app.html and sitemap.xml (${data ? data.items.length : 'no'} testimonials)`)
 // The Supabase client keeps timers running
 process.exit(0)

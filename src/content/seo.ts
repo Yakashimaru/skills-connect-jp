@@ -47,14 +47,14 @@ export const SEO_PAGES = {
   },
   '/testimonials': {
     en: {
-      title: 'Client Testimonials | NOW GLOBAL',
+      title: 'Client Testimonials & Our Founder | NOW GLOBAL',
       description:
-        'Read what our clients say about their English coaching and mentorship with NOW GLOBAL, and how they chose to grow beyond borders.',
+        'Read what our clients say about English coaching and mentorship with NOW GLOBAL, and meet the founder behind it.',
     },
     ja: {
-      title: 'お客様の声 | NOW GLOBAL 英語コーチング',
+      title: 'お客様の声・創業者紹介 | NOW GLOBAL 英語コーチング',
       description:
-        'NOW GLOBALの英語コーチングとメンターシップを体験されたお客様の声をご紹介します。国境を越えて成長する道を選ばれた方々の体験談です。',
+        'NOW GLOBALの英語コーチングとメンターシップを体験されたお客様の声と、創業者のプロフィールをご紹介します。',
     },
   },
   '/apply': {
@@ -76,7 +76,7 @@ export const SEO_PAGES = {
   },
   '/english-coaching': {
     en: { title: 'Personal English Coach & Mentorship | NOW GLOBAL', description: 'A private English coach and a trusted mentor for business owners and executives. Weekly one-to-one coaching, from ¥60,000 per month (excl. tax).' },
-    ja: { title: '英語コーチング・英語パーソナルコーチ | NOW GLOBAL', description: '経営者・エグゼクティブのための英語コーチング。専属の英語パーソナルコーチとメンターが、毎週のマンツーマンセッションで伴走します。月額¥60,000〜（税抜）。' },
+    ja: { title: '経営者の英語コーチング・パーソナルコーチ | NOW GLOBAL', description: '経営者・エグゼクティブのための英語コーチング。専属の英語パーソナルコーチとメンターが、毎週のマンツーマンセッションで伴走します。月額¥60,000〜（税抜）。' },
   },
   '/business-english': {
     en: { title: 'Business & Executive English Coaching | NOW GLOBAL', description: 'One-to-one business English for owners and executives: presentations, negotiation and conversation, in person or online around your schedule.' },

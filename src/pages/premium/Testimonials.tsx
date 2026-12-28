@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { useLang } from '../../lib/locale'
 import { usePremiumContent, type PremiumContent } from '../../content/premium'
 import { fetchSiteProfiles, fetchTestimonials, type SiteProfile, type Testimonial } from '../../lib/premium'
+import { getPageData } from '../../lib/pageData'
 import { ClosingCTA, Container, PageHero } from '../../components/premium/Sections'
 import { Seo } from '../../components/premium/Seo'
 
@@ -11,14 +12,15 @@ export default function Testimonials() {
   const ja = useLang() === 'ja'
 
   // Testimonials come from Supabase so names stay out of the repo.
+  // They start from the build-time copy, if any, then refresh.
   // undefined = loading, [] = none published (or Supabase unavailable).
-  const [items, setItems] = useState<Testimonial[] | undefined>()
+  const [items, setItems] = useState<Testimonial[] | undefined>(() => getPageData()?.items)
   useEffect(() => {
-    fetchTestimonials().then(setItems, () => setItems([]))
+    fetchTestimonials().then(setItems, () => setItems(prev => prev ?? []))
   }, [])
 
   // Founder card under the quotes, also from Supabase (first profile)
-  const [founder, setFounder] = useState<SiteProfile | null>(null)
+  const [founder, setFounder] = useState<SiteProfile | null>(() => getPageData()?.founder ?? null)
   useEffect(() => {
     fetchSiteProfiles().then(p => setFounder(p[0] ?? null), () => {})
   }, [])

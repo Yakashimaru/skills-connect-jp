@@ -9,7 +9,7 @@ import { NoIndex } from '../../components/premium/Seo'
 // single shared code. Not linked from the site. The code is checked by Supabase (get_member_offer), which only then
 // returns prices and payment links, so neither is in the public bundle.
 
-const STORAGE_KEY = 'kaiyui-member-code'
+const STORAGE_KEY = 'nowglobal-member-code'
 const field =
   'w-full border-0 border-b border-line bg-transparent px-0 py-3 text-ink placeholder:text-muted/60 focus:border-gold focus:outline-none focus:ring-0'
 
