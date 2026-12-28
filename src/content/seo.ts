@@ -18,7 +18,7 @@ export const SEO_PAGES = {
     ja: {
       title: '経営者・エグゼクティブのための英語コーチング | NOW GLOBAL',
       description:
-        '経営者・起業家・役員のためのマンツーマン英語コーチング。パーソナルメンターシップ、海外体験、グローバルビジネスネットワーキングまで支える、東京発の審査制メンバーシップです。',
+        '経営者・起業家・役員のためのマンツーマン英語コーチング。パーソナルメンターシップ、海外体験、グローバルビジネスネットワーキングまでを支える審査制メンバーシップ。初回カウンセリングは東京で実施しています。',
     },
   },
   '/services': {
@@ -68,6 +68,35 @@ export const SEO_PAGES = {
       description:
         'ご入会は審査制です。東京での個別カウンセリング（1時間・¥10,000）にお申し込みいただき、目標と最適な英語コーチングプログラムについてご相談ください。',
     },
+  },
+  // Topic pages (text in guides.ts)
+  '/english-lessons': {
+    en: { title: 'Private English Lessons for Adults, Tokyo & Online | NOW GLOBAL', description: 'One-to-one English lessons for busy adults, in person or online. A personalised programme and a coach matched to your goals, for all levels.' },
+    ja: { title: '大人のプライベート英会話・マンツーマン英語レッスン | NOW GLOBAL', description: '大人向けのプライベート英会話・マンツーマン英語レッスン。対面でもオンラインでも、初級から上級まで、お一人おひとりに合わせたプログラムとコーチをご用意します。' },
+  },
+  '/english-coaching': {
+    en: { title: 'Personal English Coach & Mentorship | NOW GLOBAL', description: 'A private English coach and a trusted mentor for business owners and executives. Weekly one-to-one coaching, from ¥60,000 per month (excl. tax).' },
+    ja: { title: '英語コーチング・英語パーソナルコーチ | NOW GLOBAL', description: '経営者・エグゼクティブのための英語コーチング。専属の英語パーソナルコーチとメンターが、毎週のマンツーマンセッションで伴走します。月額¥60,000〜（税抜）。' },
+  },
+  '/business-english': {
+    en: { title: 'Business & Executive English Coaching | NOW GLOBAL', description: 'One-to-one business English for owners and executives: presentations, negotiation and conversation, in person or online around your schedule.' },
+    ja: { title: 'ビジネス英語・エグゼクティブ英語コーチング | NOW GLOBAL', description: '経営者・役員のためのビジネス英語コーチング。ビジネス英会話、英語プレゼンテーション、交渉を、実際の会議や商談を題材にマンツーマンで学べます。' },
+  },
+  '/business-networking': {
+    en: { title: 'International Business Networking in Japan | NOW GLOBAL', description: 'Meet international professionals in Japan and abroad. Invitations to networking events, a private members’ community and the English to build lasting ties.' },
+    ja: { title: '国際ビジネス交流会・国際的な人脈作り | NOW GLOBAL', description: '国際ビジネス交流会へのご招待とメンバー限定コミュニティ。海外のプロフェッショナルとの人脈作りを、英語コーチングとともに支えます。日本で外国人と交流したい経営者の方へ。' },
+  },
+  '/international-events': {
+    en: { title: 'International Business Conferences & Trips | NOW GLOBAL', description: 'Invitations to international business and investment conferences, and curated trips abroad with personal planning, for NOW GLOBAL members.' },
+    ja: { title: '国際カンファレンス・海外ビジネスイベント | NOW GLOBAL', description: '国際的なビジネスカンファレンス・投資カンファレンスへのご招待と、個別に企画する海外体験。英語を実際に使う機会をメンバーの皆さまにご案内します。' },
+  },
+  '/family-office-networking': {
+    en: { title: 'Family Office & Investor Networking, Japan | NOW GLOBAL', description: 'Opportunities for business owners in Japan to meet family office, private banking and tax professionals, with English coaching for those conversations.' },
+    ja: { title: 'ファミリーオフィス・投資家との交流 | NOW GLOBAL', description: 'ファミリーオフィス、プライベートバンキング、税務の専門家とつながる機会を、日本の経営者・投資家の方へ。投資カンファレンスへのご招待と英語コーチングをご提供します。' },
+  },
+  '/faq': {
+    en: { title: 'FAQ: Price, Lessons & How to Join | NOW GLOBAL', description: 'What NOW GLOBAL is, who it is for, how much it costs, where lessons take place and how to join. Clear answers to common questions.' },
+    ja: { title: 'よくあるご質問：料金・レッスン・入会方法 | NOW GLOBAL', description: 'NOW GLOBALの料金、レッスンの受け方、必要な英語力、ご入会の流れなど、よくあるご質問にお答えします。' },
   },
   '/terms': {
     en: { title: 'Terms of Service | NOW GLOBAL', description: 'The terms that apply to NOW GLOBAL’s coaching programmes, memberships and related services.' },

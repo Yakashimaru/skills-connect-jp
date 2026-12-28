@@ -1,5 +1,7 @@
 import { usePremiumContent } from '../../content/premium'
 import { useLegalContent } from '../../content/legal'
+import { GUIDE_LINKS, type GuidePath } from '../../content/guideLinks'
+import type { Faq } from '../../content/guides'
 import { SEO_PAGES, SITE_NAME, SITE_URL, type SeoPath } from '../../content/seo'
 import { localePath, useLang, type Lang } from '../../lib/locale'
 
@@ -8,7 +10,7 @@ const ORG_ID = `${SITE_URL}/#organization`
 
 /** Search and link-preview tags for a public page. React moves the title,
  *  meta and link tags into <head>. */
-export function Seo({ path }: { path: SeoPath }) {
+export function Seo({ path, faq }: { path: SeoPath; faq?: Faq[] }) {
   const lang = useLang()
   const { title, description } = SEO_PAGES[path][lang]
   const url = abs(path, lang)
@@ -36,7 +38,7 @@ export function Seo({ path }: { path: SeoPath }) {
       <meta property="og:image:alt" content={SITE_NAME} />
       <meta name="twitter:card" content="summary_large_image" />
 
-      <JsonLd path={path} />
+      <JsonLd path={path} faq={faq} />
     </>
   )
 }
@@ -52,7 +54,7 @@ export function NoIndex({ title }: { title: string }) {
 }
 
 // Structured data. It only states facts that are visible on the page.
-function JsonLd({ path }: { path: SeoPath }) {
+function JsonLd({ path, faq }: { path: SeoPath; faq?: Faq[] }) {
   const lang = useLang()
   const c = usePremiumContent()
   const { l } = useLegalContent()
@@ -78,7 +80,7 @@ function JsonLd({ path }: { path: SeoPath }) {
       },
     )
   } else {
-    const label = {
+    const label = GUIDE_LINKS.find(g => g.path === path)?.[lang] ?? {
       '/services': c.nav.services,
       '/philosophy': c.nav.philosophy,
       '/testimonials': c.nav.testimonials,
@@ -86,7 +88,7 @@ function JsonLd({ path }: { path: SeoPath }) {
       '/terms': l.footer.terms,
       '/privacy': l.footer.privacy,
       '/legal': l.footer.notice,
-    }[path]
+    }[path as Exclude<SeoPath, '/' | GuidePath>]
     graph.push({
       '@type': 'BreadcrumbList',
       itemListElement: [
@@ -115,6 +117,13 @@ function JsonLd({ path }: { path: SeoPath }) {
       provider,
       areaServed: { '@type': 'City', name: lang === 'ja' ? '東京' : 'Tokyo' },
       offers: { '@type': 'Offer', price: 10000, priceCurrency: 'JPY', url: abs('/apply', lang) },
+    })
+  }
+
+  if (faq) {
+    graph.push({
+      '@type': 'FAQPage',
+      mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
     })
   }
 

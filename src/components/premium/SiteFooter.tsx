@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { usePremiumContent } from '../../content/premium'
 import { useLocalePath } from '../../lib/locale'
 import { useHydrated } from '../../lib/useHydrated'
+import { GUIDE_LINKS } from '../../content/guideLinks'
 import { useLegalContent } from '../../content/legal'
 import { StorageImage } from './Sections'
 
@@ -9,7 +10,7 @@ export default function SiteFooter() {
   const c = usePremiumContent()
   const to = useLocalePath()
   const hydrated = useHydrated()
-  const { l } = useLegalContent()
+  const { l, lang } = useLegalContent()
   const legal = [
     { to: '/terms', label: l.footer.terms },
     { to: '/privacy', label: l.footer.privacy },
@@ -24,7 +25,7 @@ export default function SiteFooter() {
 
   return (
     <footer className="bg-ink font-body text-ivory/70">
-      <div className="mx-auto grid max-w-7xl gap-12 px-6 py-20 md:grid-cols-[2fr_1fr] lg:px-10">
+      <div className="mx-auto grid max-w-7xl gap-12 px-6 py-20 md:grid-cols-[2fr_1fr_1.5fr] lg:px-10">
         <div>
           <StorageImage
             name="logo.png"
@@ -44,6 +45,18 @@ export default function SiteFooter() {
               <li key={l.to}>
                 <Link to={to(l.to)} className="hover:text-gold-light">
                   {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <p className="eyebrow mb-5">{c.guides.topics}</p>
+          <ul className="space-y-3 text-sm">
+            {GUIDE_LINKS.map(g => (
+              <li key={g.path}>
+                <Link to={to(g.path)} className="hover:text-gold-light">
+                  {g[lang]}
                 </Link>
               </li>
             ))}

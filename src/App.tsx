@@ -1,6 +1,7 @@
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { useEffect, lazy, Suspense } from 'react'
 import PremiumLayout from './components/premium/PremiumLayout'
+import { GUIDE_LINKS } from './content/guideLinks'
 import { stripLang } from './lib/locale'
 
 // Premium membership site
@@ -10,6 +11,7 @@ const Services     = lazy(() => import('./pages/premium/Services'))
 const Members      = lazy(() => import('./pages/premium/Members'))
 const Testimonials = lazy(() => import('./pages/premium/Testimonials'))
 const Apply        = lazy(() => import('./pages/premium/Apply'))
+const Guide        = lazy(() => import('./pages/premium/Guide'))
 const NotFound     = lazy(() => import('./pages/premium/NotFound'))
 const Legal        = lazy(() => import('./pages/premium/Legal'))
 
@@ -74,6 +76,9 @@ function App() {
             <Route path="experiences" element={<Navigate to="/" replace />} />
             <Route path="apply" element={<Apply />} />
             <Route path="consultation" element={<Navigate to="/apply" replace />} />
+            {GUIDE_LINKS.map(g => (
+              <Route key={g.path} path={g.path.slice(1)} element={<Guide path={g.path} />} />
+            ))}
             <Route path="terms" element={<Legal doc="terms" />} />
             <Route path="privacy" element={<Legal doc="privacy" />} />
             <Route path="legal" element={<Legal doc="notice" />} />

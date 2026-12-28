@@ -1,9 +1,14 @@
+import { Link } from 'react-router-dom'
+import { GUIDE_LINKS, GUIDES_BY_PILLAR } from '../../content/guideLinks'
+import { useLang, useLocalePath } from '../../lib/locale'
 import { usePremiumContent } from '../../content/premium'
 import { ClosingCTA, Container, PageHero } from '../../components/premium/Sections'
 import { Seo } from '../../components/premium/Seo'
 
 export default function Services() {
   const c = usePremiumContent()
+  const lang = useLang()
+  const to = useLocalePath()
 
   return (
     <>
@@ -23,6 +28,15 @@ export default function Services() {
               <div>
                 <h2 className="font-display text-4xl leading-tight text-ink md:text-5xl">{p.title}</h2>
                 <p className="mt-6 text-lg leading-relaxed text-muted">{p.summary}</p>
+                <ul className="mt-6 space-y-2 text-sm">
+                  {GUIDE_LINKS.filter(g => GUIDES_BY_PILLAR[p.number]?.includes(g.path)).map(g => (
+                    <li key={g.path}>
+                      <Link to={to(g.path)} className="text-maroon underline decoration-gold/50 underline-offset-4 hover:decoration-gold">
+                        {g[lang]}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
               </div>
               <ul className="space-y-4 border-t border-line pt-6 md:border-l md:border-t-0 md:pl-10 md:pt-0">
                 {p.points.map(pt => (

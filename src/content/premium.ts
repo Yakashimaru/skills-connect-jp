@@ -372,6 +372,12 @@ const en = {
     rights: 'All rights reserved.',
   },
 
+  guides: {
+    topics: 'Topics',
+    faq: 'Common questions',
+    more: 'Related topics',
+  },
+
   notFound: {
     title: 'Page not found',
     body: 'The page you are looking for does not exist or has moved.',
@@ -713,6 +719,12 @@ const ja: PremiumContent = {
     tagline: '国境を越えて、成長する。',
     explore: 'メニュー',
     rights: 'All rights reserved.',
+  },
+
+  guides: {
+    topics: 'テーマ別のご案内',
+    faq: 'よくあるご質問',
+    more: '関連するテーマ',
   },
 
   notFound: {
