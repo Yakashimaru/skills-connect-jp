@@ -10,16 +10,16 @@ export default function Home() {
       <Helmet>
         <title>Kaiyui – English Tutors, Community &amp; Meetups in Japan</title>
         <meta name="description" content="Connect with English tutors, language exchange partners, and like-minded people in Japan. Join Kaiyui — Japan's English-speaking skills and community platform." />
-        <link rel="canonical" href="https://www.kaiyui.com/" />
+        <link rel="canonical" href="https://www.nowglobal.jp/" />
         <script type="application/ld+json">{JSON.stringify({
           "@context": "https://schema.org",
           "@type": "WebSite",
           "name": "Kaiyui",
-          "url": "https://www.kaiyui.com",
+          "url": "https://www.nowglobal.jp",
           "description": "English tutors, community, and meetups in Japan",
           "potentialAction": {
             "@type": "SearchAction",
-            "target": "https://www.kaiyui.com/skills?q={search_term_string}",
+            "target": "https://www.nowglobal.jp/skills?q={search_term_string}",
             "query-input": "required name=search_term_string"
           }
         })}</script>

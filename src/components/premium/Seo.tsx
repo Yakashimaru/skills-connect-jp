@@ -1,4 +1,5 @@
 import { usePremiumContent } from '../../content/premium'
+import { useLegalContent } from '../../content/legal'
 import { SEO_PAGES, SITE_NAME, SITE_URL, type SeoPath } from '../../content/seo'
 import { localePath, useLang, type Lang } from '../../lib/locale'
 
@@ -54,6 +55,7 @@ export function NoIndex({ title }: { title: string }) {
 function JsonLd({ path }: { path: SeoPath }) {
   const lang = useLang()
   const c = usePremiumContent()
+  const { l } = useLegalContent()
   const graph: object[] = []
 
   if (path === '/') {
@@ -79,9 +81,11 @@ function JsonLd({ path }: { path: SeoPath }) {
     const label = {
       '/services': c.nav.services,
       '/philosophy': c.nav.philosophy,
-      '/about': c.nav.about,
       '/testimonials': c.nav.testimonials,
       '/apply': c.nav.apply,
+      '/terms': l.footer.terms,
+      '/privacy': l.footer.privacy,
+      '/legal': l.footer.notice,
     }[path]
     graph.push({
       '@type': 'BreadcrumbList',

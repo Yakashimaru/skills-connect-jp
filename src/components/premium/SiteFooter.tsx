@@ -2,16 +2,22 @@ import { Link } from 'react-router-dom'
 import { usePremiumContent } from '../../content/premium'
 import { useLocalePath } from '../../lib/locale'
 import { useHydrated } from '../../lib/useHydrated'
+import { useLegalContent } from '../../content/legal'
 import { StorageImage } from './Sections'
 
 export default function SiteFooter() {
   const c = usePremiumContent()
   const to = useLocalePath()
   const hydrated = useHydrated()
+  const { l } = useLegalContent()
+  const legal = [
+    { to: '/terms', label: l.footer.terms },
+    { to: '/privacy', label: l.footer.privacy },
+    { to: '/legal', label: l.footer.notice },
+  ]
   const links = [
     { to: '/philosophy', label: c.nav.philosophy },
     { to: '/services', label: c.nav.services },
-    { to: '/about', label: c.nav.about },
     { to: '/testimonials', label: c.nav.testimonials },
     { to: '/apply', label: c.nav.apply },
   ]
@@ -45,9 +51,20 @@ export default function SiteFooter() {
         </div>
       </div>
       <div className="border-t border-white/10">
-        <p className="mx-auto max-w-7xl px-6 py-6 text-xs tracking-wide text-ivory/40 lg:px-10">
-          © {hydrated && `${new Date().getFullYear()} `}NOW GLOBAL. {c.footer.rights}
-        </p>
+        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-6 text-xs tracking-wide text-ivory/40 sm:flex-row sm:items-center sm:justify-between lg:px-10">
+          <p>
+            © {hydrated && `${new Date().getFullYear()} `}NOW GLOBAL. {c.footer.rights}
+          </p>
+          <ul className="flex flex-wrap gap-x-6 gap-y-2">
+            {legal.map(item => (
+              <li key={item.to}>
+                <Link to={to(item.to)} className="hover:text-ivory">
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </footer>
   )

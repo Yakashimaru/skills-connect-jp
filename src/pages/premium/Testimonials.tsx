@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useLang } from '../../lib/locale'
 import { usePremiumContent, type PremiumContent } from '../../content/premium'
-import { fetchTestimonials, type Testimonial } from '../../lib/premium'
+import { fetchSiteProfiles, fetchTestimonials, type SiteProfile, type Testimonial } from '../../lib/premium'
 import { ClosingCTA, Container, PageHero } from '../../components/premium/Sections'
 import { Seo } from '../../components/premium/Seo'
 
@@ -17,11 +17,17 @@ export default function Testimonials() {
     fetchTestimonials().then(setItems, () => setItems([]))
   }, [])
 
+  // Founder card under the quotes, also from Supabase (first profile)
+  const [founder, setFounder] = useState<SiteProfile | null>(null)
+  useEffect(() => {
+    fetchSiteProfiles().then(p => setFounder(p[0] ?? null), () => {})
+  }, [])
+
   return (
     <>
       <Seo path="/testimonials" />
 
-      <PageHero title={t.title} body={t.body} />
+      <PageHero title={t.title} />
 
       <section className="bg-ivory py-28">
         <Container>
@@ -44,11 +50,36 @@ export default function Testimonials() {
           ) : (
             <Carousel items={items} ja={ja} labels={t} />
           )}
+          {founder && <FounderCard profile={founder} ja={ja} labels={t} />}
         </Container>
       </section>
 
       <ClosingCTA />
     </>
+  )
+}
+
+// Text-only founder profile under the quotes: name and full bio
+function FounderCard({
+  profile,
+  ja,
+  labels,
+}: {
+  profile: SiteProfile
+  ja: boolean
+  labels: PremiumContent['testimonials']
+}) {
+  const bio = (ja ? profile.bio_ja : profile.bio_en).split(/\n\s*\n/)
+  return (
+    <aside className="mx-auto mt-24 max-w-3xl border-t border-line pt-16 text-center">
+      <p className="eyebrow">{labels.founderEyebrow}</p>
+      <h2 className="mt-3 font-display text-3xl text-ink">{ja ? profile.name_ja : profile.name_en}</h2>
+      <div className="mt-6 space-y-4 leading-relaxed text-ink/75">
+        {bio.map((para, i) => (
+          <p key={i}>{para}</p>
+        ))}
+      </div>
+    </aside>
   )
 }
 

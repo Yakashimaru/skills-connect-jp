@@ -9,11 +9,11 @@ import { stripLang } from './lib/locale'
 const PremiumHome  = lazy(() => import('./pages/premium/Home'))
 const Philosophy   = lazy(() => import('./pages/premium/Philosophy'))
 const Services     = lazy(() => import('./pages/premium/Services'))
-const About        = lazy(() => import('./pages/premium/About'))
 const Members      = lazy(() => import('./pages/premium/Members'))
 const Testimonials = lazy(() => import('./pages/premium/Testimonials'))
 const Apply        = lazy(() => import('./pages/premium/Apply'))
 const NotFound     = lazy(() => import('./pages/premium/NotFound'))
+const Legal        = lazy(() => import('./pages/premium/Legal'))
 
 // Legacy skills marketplace
 const Skills       = lazy(() => import('./pages/Skills'))
@@ -75,14 +75,17 @@ function App() {
             {/* Membership and Experiences pages are hidden for now; restore the
                 routes and nav links to bring them back */}
             <Route path="membership" element={<Navigate to="/" replace />} />
-            <Route path="about" element={<About />} />
-            <Route path="coaches" element={<Navigate to="/about" replace />} />
+            <Route path="about" element={<Navigate to="/" replace />} />
+            <Route path="coaches" element={<Navigate to="/" replace />} />
             {/* Private, code-gated; not linked from the nav */}
             <Route path="members" element={<Members />} />
             <Route path="testimonials" element={<Testimonials />} />
             <Route path="experiences" element={<Navigate to="/" replace />} />
             <Route path="apply" element={<Apply />} />
             <Route path="consultation" element={<Navigate to="/apply" replace />} />
+            <Route path="terms" element={<Legal doc="terms" />} />
+            <Route path="privacy" element={<Legal doc="privacy" />} />
+            <Route path="legal" element={<Legal doc="notice" />} />
             <Route path="*" element={<NotFound />} />
           </Route>
 

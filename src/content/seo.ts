@@ -3,7 +3,7 @@
 // sitemap (see scripts/prerender.mjs).
 import type { Lang } from '../lib/locale'
 
-export const SITE_URL = 'https://www.kaiyui.com'
+export const SITE_URL = 'https://www.nowglobal.jp'
 export const SITE_NAME = 'NOW GLOBAL'
 
 type Meta = { title: string; description: string }
@@ -45,18 +45,6 @@ export const SEO_PAGES = {
         '多忙なリーダーに必要なのは、もうひとつの英会話レッスンではありません。世界のどんな場にも臆せず臨める自信と、その旅を価値あるものにする人とのつながりです。',
     },
   },
-  '/about': {
-    en: {
-      title: 'About Us & Our Founder | NOW GLOBAL',
-      description:
-        'NOW GLOBAL was founded to give ambitious individuals a gateway to a bigger world, through English, mentorship and international connections. Meet our founder.',
-    },
-    ja: {
-      title: '私たちについて・代表紹介 | NOW GLOBAL',
-      description:
-        'NOW GLOBALは、英語、メンターシップ、国際的なつながりを通じて、志ある方により大きな世界への扉を開くために生まれました。代表のプロフィールをご紹介します。',
-    },
-  },
   '/testimonials': {
     en: {
       title: 'Client Testimonials | NOW GLOBAL',
@@ -80,6 +68,18 @@ export const SEO_PAGES = {
       description:
         'ご入会は審査制です。東京での個別カウンセリング（1時間・¥10,000）にお申し込みいただき、目標と最適な英語コーチングプログラムについてご相談ください。',
     },
+  },
+  '/terms': {
+    en: { title: 'Terms of Service | NOW GLOBAL', description: 'The terms that apply to NOW GLOBAL’s coaching programmes, memberships and related services.' },
+    ja: { title: '利用規約 | NOW GLOBAL', description: 'NOW GLOBALのコーチングプログラム、メンバーシップおよび関連サービスに適用される利用規約です。' },
+  },
+  '/privacy': {
+    en: { title: 'Privacy Policy | NOW GLOBAL', description: 'What personal information NOW GLOBAL collects, how it is used, and how to ask for access or deletion.' },
+    ja: { title: 'プライバシーポリシー | NOW GLOBAL', description: 'NOW GLOBALが取得する個人情報、その利用目的、開示・削除のご請求方法についてご説明します。' },
+  },
+  '/legal': {
+    en: { title: 'Legal Notice (Specified Commercial Transactions Act) | NOW GLOBAL', description: 'NOW GLOBAL’s business disclosure under Japan’s Act on Specified Commercial Transactions.' },
+    ja: { title: '特定商取引法に基づく表記 | NOW GLOBAL', description: '特定商取引に関する法律に基づくNOW GLOBALの表記です。販売価格、お支払い方法、返金・解約についてご確認いただけます。' },
   },
 } satisfies Record<string, Record<Lang, Meta>>
 

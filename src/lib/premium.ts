@@ -20,10 +20,21 @@ export type SiteProfile = {
 }
 
 export type MemberOfferRow = {
-  programme_id: '3m' | '6m' | '12m'
+  programme_id: '3m' | '6m' | '12m' | 'private'
+  original_price: string
   price_en: string
   price_ja: string
   payment_link: string | null
+  // Line under the price: the upfront total, or the travel note
+  note_en: string
+  note_ja: string
+  // Only filled for the invitation-only tier; the others use site copy
+  label_en: string
+  label_ja: string
+  name_en: string
+  name_ja: string
+  features_en: string[]
+  features_ja: string[]
 }
 
 export async function fetchSiteProfiles() {
