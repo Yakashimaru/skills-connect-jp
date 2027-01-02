@@ -1,4 +1,7 @@
 @import "tailwindcss";
+@import "@fontsource-variable/cormorant-garamond/wght.css";
+@import "@fontsource-variable/cormorant-garamond/wght-italic.css";
+@import "@fontsource-variable/inter/wght.css";
 
 /* ── Premium redesign tokens ───────────────────────────────────────────────
    Used by the new marketing pages (src/pages/premium, src/components/premium).
@@ -15,8 +18,8 @@
   --color-line: #E3D8C8;
   --color-muted: #6E625C;
 
-  --font-display: 'Cormorant Garamond', 'Noto Serif JP', Georgia, serif;
-  --font-body: 'Inter', 'Noto Sans JP', system-ui, sans-serif;
+  --font-display: 'Cormorant Garamond Variable', 'Page Serif JP', 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', Georgia, serif;
+  --font-body: 'Inter Variable', 'Page Sans JP', 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', system-ui, sans-serif;
 }
 
 @layer base {

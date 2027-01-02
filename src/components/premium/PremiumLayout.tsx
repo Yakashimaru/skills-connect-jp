@@ -1,12 +1,9 @@
 import { Outlet } from 'react-router-dom'
 import { useEffect } from 'react'
+import { loadJaFonts } from '../../lib/jaFonts'
 import { LANG_KEY, useLang } from '../../lib/locale'
 import SiteHeader from './SiteHeader'
 import SiteFooter from './SiteFooter'
-
-// Only Japanese pages need these: the rules alone are over 100 KB
-const JA_FONTS =
-  'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600&family=Noto+Serif+JP:wght@400;500&display=swap'
 
 export default function PremiumLayout() {
   const lang = useLang()
@@ -14,6 +11,7 @@ export default function PremiumLayout() {
   // Keep <html lang> in sync so the browser picks Japanese glyphs and fonts
   useEffect(() => {
     document.documentElement.lang = lang
+    if (lang === 'ja') loadJaFonts()
     // Remember the choice for the next visit (see main.tsx) and the legacy
     // pages. Chinese exists only on the legacy pages, so leave it alone.
     try {
@@ -25,7 +23,6 @@ export default function PremiumLayout() {
 
   return (
     <div className="min-h-screen bg-paper font-body text-ink antialiased">
-      {lang === 'ja' && <link rel="stylesheet" href={JA_FONTS} precedence="default" />}
       <SiteHeader />
       <main>
         <Outlet />

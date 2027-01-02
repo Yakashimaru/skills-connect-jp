@@ -8,6 +8,7 @@ import { setPageData, type TestimonialsData } from './lib/pageData'
 import { fetchSiteProfiles, fetchTestimonials } from './lib/premium'
 
 export { SEO_PAGES, SITE_URL } from './content/seo'
+export { JA_FONTS_ID, JA_FONTS_URL, PAGE_FONTS_ID } from './lib/jaFonts'
 export { PAGE_DATA_ID } from './lib/pageData'
 export { langFromPath, localePath } from './lib/locale'
 
