@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { GUIDE_LINKS, GUIDES_BY_PILLAR } from '../../content/guideLinks'
 import { useLang, useLocalePath } from '../../lib/locale'
 import { usePremiumContent } from '../../content/premium'
-import { ClosingCTA, Container, PageHero } from '../../components/premium/Sections'
+import { BreakableTitle, ClosingCTA, Container, PageHero } from '../../components/premium/Sections'
 import { Seo } from '../../components/premium/Seo'
 
 export default function Services() {
@@ -26,7 +26,7 @@ export default function Services() {
             <Container className="grid gap-10 py-24 md:grid-cols-[10rem_1fr_1fr] md:gap-16">
               <p className="font-display text-7xl leading-none text-gold">{p.number}</p>
               <div>
-                <h2 className="font-display text-4xl leading-tight text-ink md:text-5xl">{p.title}</h2>
+                <h2 className="font-display text-4xl leading-tight text-ink md:text-5xl"><BreakableTitle text={p.title} /></h2>
                 <p className="mt-6 text-lg leading-relaxed text-muted">{p.summary}</p>
                 <ul className="mt-6 space-y-2 text-sm">
                   {GUIDE_LINKS.filter(g => GUIDES_BY_PILLAR[p.number]?.includes(g.path)).map(g => (

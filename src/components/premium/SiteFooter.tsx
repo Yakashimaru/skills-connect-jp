@@ -4,6 +4,7 @@ import { useLocalePath } from '../../lib/locale'
 import { useHydrated } from '../../lib/useHydrated'
 import { GUIDE_LINKS } from '../../content/guideLinks'
 import { useLegalContent } from '../../content/legal'
+import { SITE_NAME_BY_LANG } from '../../content/seo'
 import { StorageImage } from './Sections'
 
 export default function SiteFooter() {
@@ -30,7 +31,7 @@ export default function SiteFooter() {
           <StorageImage
             name="logo.png"
             loading="lazy"
-            alt="NOW GLOBAL"
+            alt={SITE_NAME_BY_LANG[lang]}
             width={600}
             height={225}
             className="h-16 w-auto"
@@ -66,7 +67,7 @@ export default function SiteFooter() {
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-6 text-xs tracking-wide text-ivory/40 sm:flex-row sm:items-center sm:justify-between lg:px-10">
           <p>
-            © {hydrated && `${new Date().getFullYear()} `}NOW GLOBAL. {c.footer.rights}
+            © {hydrated && `${new Date().getFullYear()} `}{SITE_NAME_BY_LANG[lang]}. {c.footer.rights}
           </p>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {legal.map(item => (

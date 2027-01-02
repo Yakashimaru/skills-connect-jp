@@ -2,7 +2,7 @@ import { usePremiumContent } from '../../content/premium'
 import { useLegalContent } from '../../content/legal'
 import { GUIDE_LINKS, type GuidePath } from '../../content/guideLinks'
 import type { Faq } from '../../content/guides'
-import { SEO_PAGES, SITE_NAME, SITE_URL, type SeoPath } from '../../content/seo'
+import { SEO_PAGES, SITE_NAME, SITE_NAME_ALIASES, SITE_NAME_BY_LANG, SITE_URL, type SeoPath } from '../../content/seo'
 import { localePath, useLang, type Lang } from '../../lib/locale'
 
 const abs = (path: string, lang: Lang) => SITE_URL + localePath(path, lang)
@@ -35,7 +35,7 @@ export function Seo({ path, faq }: { path: SeoPath; faq?: Faq[] }) {
       <meta property="og:image" content={`${SITE_URL}/og-${lang}.jpg`} />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
-      <meta property="og:image:alt" content={SITE_NAME} />
+      <meta property="og:image:alt" content={SITE_NAME_BY_LANG[lang]} />
       <meta name="twitter:card" content="summary_large_image" />
 
       <JsonLd path={path} faq={faq} />
@@ -66,6 +66,7 @@ function JsonLd({ path, faq }: { path: SeoPath; faq?: Faq[] }) {
         '@type': 'Organization',
         '@id': ORG_ID,
         name: SITE_NAME,
+        alternateName: SITE_NAME_ALIASES,
         url: `${SITE_URL}/`,
         logo: `${SITE_URL}/icon-512.png`,
         description: SEO_PAGES['/'][lang].description,
@@ -74,6 +75,7 @@ function JsonLd({ path, faq }: { path: SeoPath; faq?: Faq[] }) {
         '@type': 'WebSite',
         '@id': `${SITE_URL}/#website`,
         name: SITE_NAME,
+        alternateName: SITE_NAME_ALIASES,
         url: `${SITE_URL}/`,
         inLanguage: ['en', 'ja'],
         publisher: { '@id': ORG_ID },
@@ -103,7 +105,7 @@ function JsonLd({ path, faq }: { path: SeoPath; faq?: Faq[] }) {
     graph.push(
       ...c.pillars.map(p => ({
         '@type': 'Service',
-        name: p.title,
+        name: p.title.replaceAll('\u200B', ''),
         description: p.summary,
         provider,
       })),

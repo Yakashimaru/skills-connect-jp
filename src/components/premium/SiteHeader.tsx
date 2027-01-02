@@ -2,6 +2,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { PREMIUM_LANGS, usePremiumContent } from '../../content/premium'
 import { localePath, stripLang, useLang, useLocalePath } from '../../lib/locale'
+import { SITE_NAME_BY_LANG } from '../../content/seo'
 import { StorageImage } from './Sections'
 
 // Real links, so search engines can follow them to the other language
@@ -29,6 +30,7 @@ function LangToggle() {
 }
 
 export default function SiteHeader() {
+  const lang = useLang()
   const c = usePremiumContent()
   const { pathname } = useLocation()
   const to = useLocalePath()
@@ -61,7 +63,7 @@ export default function SiteHeader() {
         <Link to={to('/')} aria-label="NOW GLOBAL">
           <StorageImage
             name="logo.png"
-            alt="NOW GLOBAL"
+            alt={SITE_NAME_BY_LANG[lang]}
             width={600}
             height={225}
             className="h-12 w-auto"

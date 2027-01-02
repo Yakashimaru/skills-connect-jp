@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { useState, type ImgHTMLAttributes, type ReactNode } from 'react'
+import { Fragment, useState, type ImgHTMLAttributes, type ReactNode } from 'react'
 import { useLocalePath } from '../../lib/locale'
 import { siteImage } from '../../lib/siteImage'
 import { usePremiumContent, type Pillar, type Programme } from '../../content/premium'
@@ -108,9 +108,20 @@ export function TwoLineTitle({ text }: { text: string }) {
     <>
       {text.slice(0, split)}
       <br className="hidden md:block" />
-      {text.slice(split)}
+      <BreakableTitle text={text.slice(split)} />
     </>
   )
+}
+
+/** Turns zero-width spaces into <wbr>, which allows the same line break but
+ *  keeps the invisible character out of the text search engines read. */
+export function BreakableTitle({ text }: { text: string }) {
+  return text.split('\u200B').map((part, i) => (
+    <Fragment key={i}>
+      {i > 0 && <wbr />}
+      {part}
+    </Fragment>
+  ))
 }
 
 export function PillarCard({ pillar, detailed = false }: { pillar: Pillar; detailed?: boolean }) {

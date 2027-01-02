@@ -5,20 +5,24 @@ import type { Lang } from '../lib/locale'
 
 export const SITE_URL = 'https://www.nowglobal.jp'
 export const SITE_NAME = 'NOW GLOBAL'
+/** Japanese pages add the reading, because many people search in katakana */
+export const SITE_NAME_BY_LANG = { en: SITE_NAME, ja: 'NOW GLOBAL（ナウグローバル）' }
+/** Other spellings people search for, most common first */
+export const SITE_NAME_ALIASES = ['ナウグローバル', 'ナウ・グローバル', 'Now Global', 'nowglobal.jp']
 
 type Meta = { title: string; description: string }
 
 export const SEO_PAGES = {
   '/': {
     en: {
-      title: 'Executive English Coaching in Tokyo | NOW GLOBAL',
+      title: 'NOW GLOBAL | Executive English Coaching in Tokyo',
       description:
         'Private English coaching for business owners, entrepreneurs and executives, with personal mentorship, international experiences and global business networking.',
     },
     ja: {
-      title: '経営者・エグゼクティブのための英語コーチング | NOW GLOBAL',
+      title: 'NOW GLOBAL（ナウグローバル）| 経営者のための英語コーチング',
       description:
-        '経営者・起業家・役員のためのマンツーマン英語コーチング。パーソナルメンターシップ、海外体験、グローバルビジネスネットワーキングまでを支える審査制メンバーシップ。初回カウンセリングは東京で実施しています。',
+        'NOW GLOBAL（ナウグローバル）は、経営者・起業家・役員のためのマンツーマン英語コーチング。パーソナルメンターシップ、海外体験、グローバルビジネスネットワーキングまでを支える審査制メンバーシップ。初回カウンセリングは東京で実施しています。',
     },
   },
   '/services': {
@@ -71,7 +75,7 @@ export const SEO_PAGES = {
   },
   // Topic pages (text in guides.ts)
   '/english-lessons': {
-    en: { title: 'Private English Lessons for Adults, Tokyo & Online | NOW GLOBAL', description: 'One-to-one English lessons for busy adults, in person or online. A personalised programme and a coach matched to your goals, for all levels.' },
+    en: { title: 'Private English Lessons, Tokyo & Online | NOW GLOBAL', description: 'One-to-one English lessons for busy adults, in person or online. A personalised programme and a coach matched to your goals, for all levels.' },
     ja: { title: '大人のプライベート英会話・マンツーマン英語レッスン | NOW GLOBAL', description: '大人向けのプライベート英会話・マンツーマン英語レッスン。対面でもオンラインでも、初級から上級まで、お一人おひとりに合わせたプログラムとコーチをご用意します。' },
   },
   '/english-coaching': {
@@ -107,7 +111,7 @@ export const SEO_PAGES = {
     ja: { title: 'プライバシーポリシー | NOW GLOBAL', description: 'NOW GLOBALが取得する個人情報、その利用目的、開示・削除のご請求方法についてご説明します。' },
   },
   '/legal': {
-    en: { title: 'Legal Notice (Specified Commercial Transactions Act) | NOW GLOBAL', description: 'NOW GLOBAL’s business disclosure under Japan’s Act on Specified Commercial Transactions.' },
+    en: { title: 'Legal Notice | NOW GLOBAL', description: 'NOW GLOBAL’s business disclosure under Japan’s Act on Specified Commercial Transactions.' },
     ja: { title: '特定商取引法に基づく表記 | NOW GLOBAL', description: '特定商取引に関する法律に基づくNOW GLOBALの表記です。販売価格、お支払い方法、返金・解約についてご確認いただけます。' },
   },
 } satisfies Record<string, Record<Lang, Meta>>
