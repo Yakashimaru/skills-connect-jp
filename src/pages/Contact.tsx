@@ -22,13 +22,13 @@ export default function Contact() {
           </p>
 
           <a
-            href="mailto:info.kaiyui@gmail.com"
+            href="mailto:now.global.jp@gmail.com"
             className="flex items-center justify-center gap-2 w-full font-semibold py-4 rounded-2xl transition-colors"
             style={{ backgroundColor: '#5C0A1E', color: '#fff' }}
             onMouseEnter={e => (e.currentTarget.style.backgroundColor = '#7a0f27')}
             onMouseLeave={e => (e.currentTarget.style.backgroundColor = '#5C0A1E')}
           >
-            info.kaiyui@gmail.com
+            now.global.jp@gmail.com
           </a>
 
           <p className="text-xs mt-5" style={{ color: '#bbb' }}>{t('contact.info_response_value')}</p>

@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 // Specified Commercial Transactions (特定商取引法に基づく表記).
 // Plain site copy; reviewed by the business before relying on it.
 
-export const CONTACT_EMAIL = 'info.kaiyui@gmail.com'
+export const CONTACT_EMAIL = 'now.global.jp@gmail.com'
 export const EFFECTIVE_DATE = { en: '27 December 2026', ja: '2026年12月27日' }
 
 export type LegalSection = { heading: string; body: string[] }
