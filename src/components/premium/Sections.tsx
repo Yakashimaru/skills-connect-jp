@@ -87,15 +87,17 @@ export function Container({ children, className = '' }: { children: ReactNode; c
 }
 
 /** On wider screens, break before the last word so card titles are all
- *  two lines and the text under them lines up. Titles without spaces
- *  (e.g. Japanese) wrap normally. */
+ *  two lines and the text under them lines up. Japanese titles have no
+ *  spaces, so they mark the break with a zero-width space (\u200B);
+ *  otherwise a long katakana word can strand one character on line two. */
 export function TwoLineTitle({ text }: { text: string }) {
-  const lastSpace = text.lastIndexOf(' ')
-  if (lastSpace <= 0) return <>{text}</>
+  const split = Math.max(text.lastIndexOf(' '), text.lastIndexOf('\u200B'))
+  if (split <= 0) return <>{text}</>
   return (
     <>
-      {text.slice(0, lastSpace)}
-      <br className="hidden md:block" /> {text.slice(lastSpace + 1)}
+      {text.slice(0, split)}
+      <br className="hidden md:block" />
+      {text.slice(split)}
     </>
   )
 }
