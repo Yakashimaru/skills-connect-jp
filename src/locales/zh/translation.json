@@ -191,7 +191,7 @@
     "heading": "用户评价",
     "items": [
       {
-        "text": "我通过Kaiyui找到了一位很棒的英语对话伙伴。我们每周见面，我的自信心有了很大提升。",
+        "text": "我通过NOW GLOBAL找到了一位很棒的英语对话伙伴。我们每周见面，我的自信心有了很大提升。",
         "name": "Sarah M.",
         "location": "东京"
       },
@@ -312,7 +312,7 @@
     "info_email_label": "邮箱",
     "info_based_label": "地址",
     "info_response_label": "响应时间",
-    "info_email_value": "info.kaiyui@gmail.com",
+    "info_email_value": "now.global.jp@gmail.com",
     "info_based_value": "日本东京",
     "info_response_value": "1–2个工作日",
     "label_name": "姓名",
@@ -701,8 +701,8 @@
     "faq_heading": "常见问题",
     "faqs": [
       {
-        "q": "什么是Kaiyui？",
-        "a": "Kaiyui是一个技能与社交匹配平台。连接基于个性、技能和共同兴趣，帮助用户建立专业和社交联系。"
+        "q": "什么是NOW GLOBAL？",
+        "a": "NOW GLOBAL是一个技能与社交匹配平台。连接基于个性、技能和共同兴趣，帮助用户建立专业和社交联系。"
       },
       {
         "q": "为什么我无法聊天或连接？",
